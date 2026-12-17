@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakarta Society Shop — Agentic Shopfront (Demo)</title>
+<meta name="description" content="Static agentic shopfront for an RGB keyboard and a small watch collection. Price on request, stock to confirm, demo orders only.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="alternate" type="application/json" href="catalog.json" title="Product catalog">
+<style>
+  :root{
+    --bg:#0e0f12; --bg-2:#15171d; --surface:#1b1e26; --surface-2:#222633;
+    --text:#f4f1ea; --muted:#b9b4a8; --gold:#c9a45c; --gold-2:#e6c98a;
+    --line:rgba(201,164,92,.28); --ok:#7fc98a; --warn:#e6c98a; --danger:#e08a8a;
+    --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+    --focus:#ffd98a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(900px 500px at 85% -10%, rgba(201,164,92,.16), transparent 60%),
+      radial-gradient(700px 420px at -10% 20%, rgba(90,110,180,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--gold-2)}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:#17130a;padding:.6rem 1rem;z-index:50;font-weight:700}
+  .skip-link:focus{left:1rem;top:1rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  header.site{padding:2.2rem 0 1.2rem}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;margin:.35rem 0 .6rem;font-weight:600}
+  h1 em{color:var(--gold-2);font-style:italic}
+  .lede{color:var(--muted);max-width:44rem;margin:0}
+  .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:.28rem .8rem;font-size:.82rem;color:var(--gold-2);background:rgba(201,164,92,.07)}
+  .badge.demo{border-color:rgba(230,201,138,.6);color:#17130a;background:var(--gold-2);font-weight:700}
+  nav.machine{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.9rem}
+  nav.machine span{color:var(--muted)}
+  main{padding:1.6rem 0 3rem}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:1.4rem;align-items:start}
+  @media (max-width:920px){.grid{grid-template-columns:1fr}}
+  section.panel{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem}
+  section.panel h2{font-family:Georgia,serif;font-weight:600;margin:.1rem 0 .4rem;font-size:1.45rem}
+  section.panel .sub{color:var(--muted);margin:0 0 1rem;font-size:.94rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
+  .card{background:var(--surface-2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.45rem}
+  .card:hover{border-color:var(--line)}
+  .monogram{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;
+    font-size:1.05rem;color:#17130a;background:radial-gradient(circle at 32% 28%,var(--gold-2),var(--gold) 70%);
+    box-shadow:inset 0 0 0 2px rgba(23,19,10,.35)}
+  .card h3{margin:.25rem 0 0;font-size:1.02rem;line-height:1.3}
+  .card .cat{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+  .price-row{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;border-top:1px dashed var(--line);padding-top:.6rem}
+  .price{color:var(--gold-2);font-weight:700}
+  .stock{color:var(--muted)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:rgba(201,164,92,.1);color:var(--text);padding:.55rem 1rem}
+  button:hover{background:rgba(201,164,92,.2)}
+  button.primary{background:var(--gold);color:#17130a;font-weight:700;border-color:var(--gold)}
+  button.primary:hover{background:var(--gold-2)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .chat-log{display:flex;flex-direction:column;gap:.7rem;max-height:420px;overflow:auto;padding:.4rem .1rem;margin-bottom:.9rem}
+  .msg{border-radius:14px;padding:.7rem .95rem;max-width:92%;white-space:pre-wrap;word-wrap:break-word}
+  .msg.user{align-self:flex-end;background:var(--gold);color:#17130a}
+  .msg.agent{align-self:flex-start;background:var(--surface-2);border:1px solid rgba(255,255,255,.08)}
+  .msg .meta{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:.25rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
+  .chip{font-size:.85rem;padding:.35rem .8rem;border-radius:999px}
+  form.chat{display:flex;gap:.6rem}
+  form.chat input[type="text"]{flex:1;min-width:0}
+  input,select{font:inherit;color:var(--text);background:#101218;border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;padding:.6rem .8rem;width:100%}
+  input::placeholder{color:#8d887c}
+  label{font-size:.88rem;color:var(--muted);display:block;margin:.8rem 0 .3rem}
+  .hint{font-size:.84rem;color:var(--muted)}
+  .hint strong{color:var(--gold-2)}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .status{font-size:.9rem;margin-top:.7rem;min-height:1.4em}
+  .status.ok{color:var(--ok)} .status.err{color:var(--danger)}
+  .stack{display:flex;flex-direction:column;gap:1.4rem}
+  .log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;
+    background:#0a0b0e;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.8rem;
+    max-height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#cfd3dc}
+  dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);
+    max-width:min(30rem,92vw);padding:1.5rem;box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  dialog h2{font-family:Georgia,serif;margin:.1rem 0 .6rem}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <p class="eyebrow">Open Agentic Web · Static Agent Site</p>
+    <h1>Jakarta Society <em>Shop</em></h1>
+    <p class="lede">A small, honest shopfront: one RGB keyboard and a watch collection —
+      Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, Guess,
+      Seiko, Casio Marine Gear, and a vintage Metic. Browse as a human, or talk to the
+      shop agent. Prices are not published and stock is not published — the agent will
+      tell you exactly that instead of inventing numbers.</p>
+    <ul class="badges" aria-label="Shop policies">
+      <li class="badge demo">DEMO agent — no key required</li>
+      <li class="badge">Price on request</li>
+      <li class="badge">Stock to confirm</li>
+      <li class="badge">Orders are simulations only</li>
+    </ul>
+    <nav class="machine" aria-label="Machine-readable files">
+      <span>For agents:</span>
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="jakarta_shop.network.json">jakarta_shop.network.json</a>
+      <a href="catalog.json">catalog.json</a>
+      <a href="actions.json">actions.json</a>
+      <a href="links.json">links.json</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="grid">
+    <section class="panel" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Catalog</h2>
+      <p class="sub">Rendered live from <a href="catalog.json">catalog.json</a>.
+        Every item is <strong>price on request</strong> with <strong>stock to confirm</strong> —
+        confirm both with the seller before any real purchase.</p>
+      <div id="catalog" class="cards" aria-live="polite">
+        <p class="hint">Loading catalog…</p>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="agent-heading">
+        <h2 id="agent-heading">Shop agent</h2>
+        <p class="sub" id="agent-mode">Mode: <strong>DEMO</strong> — deterministic local agent
+          (<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls.
+          It never invents prices or stock.</p>
+        <div class="chips" role="group" aria-label="Suggested questions">
+          <button type="button" class="chip" data-ask="What watches do you have?">What watches do you have?</button>
+          <button type="button" class="chip" data-ask="Price of Casio AW80?">Price of Casio AW80?</button>
+          <button type="button" class="chip" data-ask="Is the Seiko in stock?">Is the Seiko in stock?</button>
+          <button type="button" class="chip" data-ask="Demo order Poljot Signal">Demo order Poljot Signal</button>
+        </div>
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation with the shop agent"></div>
+        <form class="chat" id="chat-form">
+          <label class="sr-only" for="chat-input">Message the shop agent</label>
+          <input type="text" id="chat-input" name="message" maxlength="2000" autocomplete="off"
+                 placeholder="Ask about an item, price, stock, or a demo order…">
+          <button type="submit" class="primary">Send</button>
+        </form>
+        <p class="status" id="chat-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="byok-heading">
+        <h2 id="byok-heading">Bring your own key (optional)</h2>
+        <p class="sub">Use your own OpenAI-compatible endpoint instead of demo mode.
+          Your key is stored <strong>only in this browser's localStorage</strong>, sent only to the
+          endpoint you configure, never sent to peers, and never written to the runtime log.</p>
+        <form id="byok-form">
+          <label for="byok-endpoint">Endpoint base URL</label>
+          <input type="url" id="byok-endpoint" placeholder="https://api.openai.com/v1" autocomplete="off">
+          <label for="byok-model">Model</label>
+          <input type="text" id="byok-model" placeholder="gpt-4o-mini" autocomplete="off">
+          <label for="byok-key">API key</label>
+          <input type="password" id="byok-key" placeholder="sk-…" autocomplete="off">
+          <div class="row">
+            <button type="submit" class="primary">Save &amp; enable BYOK</button>
+            <button type="button" id="byok-clear">Clear key</button>
+            <button type="button" id="byok-demo">Use demo mode</button>
+          </div>
+          <p class="status" id="byok-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="log-heading">
+        <h2 id="log-heading">Runtime log</h2>
+        <p class="sub">Observable agent and action events. Secrets are redacted by construction.</p>
+        <div id="runtime-log" class="log" aria-label="Runtime event log">Waiting for runtime…</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Jakarta Society Shop — a static agentic site. No payment is taken here and no real
+      order is placed; demo orders are local simulations. Confirm price and stock with the
+      seller before any real purchase. Source files: <a href="README.md">README</a> ·
+      <a href="LICENSE">MIT License</a>.</p>
+  </div>
+</footer>
+
+<dialog id="consent-dialog" aria-labelledby="consent-heading" aria-describedby="consent-body">
+  <h2 id="consent-heading">Confirm demo order</h2>
+  <p id="consent-body">Create a DEMO order simulation? No payment will be taken and no real
+    order will be placed. Price and stock still need seller confirmation.</p>
+  <div class="row">
+    <button type="button" class="primary" id="consent-confirm">Yes, create demo order</button>
+    <button type="button" id="consent-cancel">Cancel</button>
+  </div>
+</dialog>
+
+<script src="runtime/agentic-runtime.js"></script>
+<script>
+(function () {
+  "use strict";
+  var catalogEl = document.getElementById("catalog");
+  var chatLog = document.getElementById("chat-log");
+  var chatForm = document.getElementById("chat-form");
+  var chatInput = document.getElementById("chat-input");
+  var chatStatus = document.getElementById("chat-status");
+  var logEl = document.getElementById("runtime-log");
+  var modeEl = document.getElementById("agent-mode");
+  var byokStatus = document.getElementById("byok-status");
+  var dialog = document.getElementById("consent-dialog");
+  var runtime = null;
+  var useByok = false;
+  var pendingAction = null;
+
+  function renderLog() {
+    if (!runtime) return;
+    logEl.textContent = runtime.getLog().map(function (e) {
+      return e.at + "  " + e.event + "  " + JSON.stringify(e.detail);
+    }).join("\n") || "No events yet.";
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function addMessage(role, meta, text) {
+    var div = document.createElement("div");
+    div.className = "msg " + role;
+    var metaEl = document.createElement("span");
+    metaEl.className = "meta";
+    metaEl.textContent = meta;
+    div.appendChild(metaEl);
+    div.appendChild(document.createTextNode(text));
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function initials(name) {
+    return name.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+  }
+
+  function renderCatalog(catalog) {
+    catalogEl.textContent = "";
+    catalog.items.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "card";
+      var mono = document.createElement("div");
+      mono.className = "monogram";
+      mono.setAttribute("aria-hidden", "true");
+      mono.textContent = initials(item.name);
+      var cat = document.createElement("div");
+      cat.className = "cat";
+      cat.textContent = item.category;
+      var h = document.createElement("h3");
+      h.textContent = item.name;
+      var p = document.createElement("p");
+      p.textContent = item.description;
+      var row = document.createElement("div");
+      row.className = "price-row";
+      var price = document.createElement("span");
+      price.className = "price";
+      price.textContent = item.price_label;
+      var stock = document.createElement("span");
+      stock.className = "stock";
+      stock.textContent = item.stock_label;
+      row.appendChild(price); row.appendChild(stock);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Demo order";
+      btn.setAttribute("aria-label", "Create a demo order simulation for " + item.name);
+      btn.addEventListener("click", function () {
+        requestConsent({ name: "create_demo_order", effect: "write",
+          input: { item_id: item.id, quantity: 1 } }, item.name);
+      });
+      card.appendChild(mono); card.appendChild(cat); card.appendChild(h);
+      card.appendChild(p); card.appendChild(row); card.appendChild(btn);
+      catalogEl.appendChild(card);
+    });
+  }
+
+  /* Write actions never run directly: the consent modal must confirm first. */
+  function requestConsent(action, itemName) {
+    pendingAction = action;
+    document.getElementById("consent-body").textContent =
+      "Create a DEMO order simulation for " + itemName + " (quantity " +
+      (action.input.quantity || 1) + ")? No payment will be taken and no real order " +
+      "will be placed. Price and stock still need seller confirmation.";
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else if (window.confirm(document.getElementById("consent-body").textContent)) confirmConsent();
+  }
+
+  function confirmConsent() {
+    if (!pendingAction || !runtime) return;
+    try {
+      var result = runtime.executeAction(pendingAction.name, pendingAction.input, { consent: true });
+      addMessage("agent", "order_agent · DEMO receipt",
+        "DEMO order " + result.demo_order_id + " simulated for " + result.quantity + " × " +
+        result.item_name + ". Status: " + result.status + ". Price: " + result.price_label +
+        ". Stock: " + result.stock_label + ". Payment taken: no. Real order placed: no.");
+      chatStatus.textContent = "Demo order simulated locally. Nothing was charged or reserved.";
+      chatStatus.className = "status ok";
+    } catch (err) {
+      chatStatus.textContent = err.message;
+      chatStatus.className = "status err";
+    }
+    pendingAction = null;
+    renderLog();
+  }
+
+  document.getElementById("consent-confirm").addEventListener("click", function () {
+    dialog.close(); confirmConsent();
+  });
+  document.getElementById("consent-cancel").addEventListener("click", function () {
+    pendingAction = null; dialog.close();
+    chatStatus.textContent = "Demo order cancelled — nothing was created.";
+    chatStatus.className = "status";
+  });
+
+  function setMode(byok) {
+    useByok = byok;
+    modeEl.innerHTML = byok
+      ? "Mode: <strong>BYOK</strong> — your OpenAI-compatible endpoint, key from this browser only. " +
+        "Demo-order consent and honesty rules still apply to site actions."
+      : "Mode: <strong>DEMO</strong> — deterministic local agent " +
+        "(<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls. " +
+        "It never invents prices or stock.";
+  }
+
+  function ask(message) {
+    if (!runtime) {
+      chatStatus.textContent = "Runtime is still loading — try again in a moment.";
+      chatStatus.className = "status err";
+      return;
+    }
+    addMessage("user", "You", message);
+    chatStatus.textContent = "";
+    var handle = function (reply) {
+      addMessage("agent", reply.agentPath.join(" → ") + (reply.demo ? " · DEMO" : " · BYOK"), reply.text);
+      renderLog();
+      if (reply.proposedAction && reply.proposedAction.effect === "write") {
+        var item = runtime.findItem(reply.proposedAction.input.item_id);
+        requestConsent(reply.proposedAction, item ? item.name : reply.proposedAction.input.item_id);
+      }
+    };
+    if (useByok) {
+      runtime.respondByok(message).then(handle).catch(function (err) {
+        chatStatus.textContent = "BYOK error: " + err.message + " (demo mode still works).";
+        chatStatus.className = "status err";
+        renderLog();
+      });
+    } else {
+      try { handle(runtime.respondDemo(message)); }
+      catch (err) {
+        chatStatus.textContent = err.message;
+        chatStatus.className = "status err";
+        renderLog();
+      }
+    }
+  }
+
+  chatForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var message = chatInput.value.trim();
+    if (!message) return;
+    chatInput.value = "";
+    ask(message);
+  });
+
+  document.querySelectorAll("[data-ask]").forEach(function (chip) {
+    chip.addEventListener("click", function () { ask(chip.getAttribute("data-ask")); });
+  });
+
+  document.getElementById("byok-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!runtime) return;
+    try {
+      var saved = runtime.saveByokConfig({
+        endpoint: document.getElementById("byok-endpoint").value,
+        model: document.getElementById("byok-model").value,
+        apiKey: document.getElementById("byok-key").value
+      });
+      document.getElementById("byok-key").value = "";
+      setMode(true);
+      byokStatus.textContent = "BYOK enabled for " + saved.model + " at " + saved.endpoint +
+        ". Key stored only in this browser.";
+      byokStatus.className = "status ok";
+    } catch (err) {
+      byokStatus.textContent = err.message;
+      byokStatus.className = "status err";
+    }
+    renderLog();
+  });
+
+  document.getElementById("byok-clear").addEventListener("click", function () {
+    if (!runtime) return;
+    runtime.clearByokConfig();
+    setMode(false);
+    byokStatus.textContent = "Key cleared from this browser. Demo mode active.";
+    byokStatus.className = "status ok";
+    renderLog();
+  });
+
+  document.getElementById("byok-demo").addEventListener("click", function () {
+    setMode(false);
+    byokStatus.textContent = "Demo mode active. Any saved key stays in this browser until cleared.";
+    byokStatus.className = "status ok";
+  });
+
+  function fetchJson(path) {
+    return fetch(path).then(function (r) {
+      if (!r.ok) throw new Error(path + " returned HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([
+    fetchJson("agent-manifest.json"),
+    fetchJson("jakarta_shop.network.json"),
+    fetchJson("catalog.json"),
+    fetchJson("actions.json")
+  ]).then(function (docs) {
+    runtime = new window.AgenticRuntime.AgenticRuntime({
+      manifest: docs[0], network: docs[1], catalog: docs[2], actions: docs[3],
+      onLog: renderLog
+    });
+    var v = runtime.validation;
+    var problems = [].concat(v.network.errors, v.manifest.errors, v.catalog.errors, v.actions.errors);
+    renderCatalog(docs[2]);
+    renderLog();
+    if (problems.length) {
+      chatStatus.textContent = "Validation problems: " + problems.join("; ");
+      chatStatus.className = "status err";
+    }
+    addMessage("agent", "shop_assistant · DEMO",
+      "Hello, welcome to Jakarta Society Shop. I am running in DEMO mode (deterministic, no key). " +
+      "Ask me what is in the catalog, about a price (always price on request), about stock " +
+      "(always to confirm), or say \"demo order <item>\" for a simulated order.");
+    var saved = runtime.loadByokConfig();
+    if (saved) {
+      document.getElementById("byok-endpoint").value = saved.endpoint || "";
+      document.getElementById("byok-model").value = saved.model || "";
+      byokStatus.textContent = "A BYOK key is saved in this browser. Demo mode is active until you enable BYOK.";
+      byokStatus.className = "status";
+    }
+  }).catch(function (err) {
+    catalogEl.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Could not load the shop data (" + err.message + "). " +
+      "Serve this folder over HTTP, for example: python3 -m http.server 8000";
+    catalogEl.appendChild(p);
+    chatStatus.textContent = err.message;
+    chatStatus.className = "status err";
+    logEl.textContent = "Runtime failed to initialise: " + err.message;
+  });
+})();
+</script>
+</body>
+</html>

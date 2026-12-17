@@ -1,0 +1,22 @@
+# Dependencies / build output (this site has none, keep it that way)
+node_modules/
+dist/
+build/
+
+# Local environment and secrets — BYOK keys belong in browser localStorage only
+.env
+.env.*
+*.key
+*.pem
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs and caches
+*.log
+.cache/
