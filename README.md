@@ -8,16 +8,18 @@ visitors and software agents.
 
 ## Honesty first
 
-Prices and stock levels for this catalog are **not published**, and this site
-never pretends otherwise:
+Prices are **published in Indonesian Rupiah** at fair new-item market levels in Indonesia, and
+every item is the seller's own stock, available in store:
 
-- Every item is labelled **price on request** (`price: null` in `catalog.json`).
-- Every item is labelled **stock to confirm** (`stock: null` in `catalog.json`).
+- Every item carries a numeric `price` in IDR and a `price_label` such as
+  `Rp85.000` in `catalog.json`.
+- Every item is labelled **in stock at the store** (`stock: 1`).
+- Each watch and the keyboard carry a detailed description with brand new condition notes.
 - Orders created here are **DEMO simulations only**. No payment is taken, no
   real order is placed, and nothing is reserved.
 - The built-in agent runs in a clearly labelled **deterministic demo mode**
   with no API key and no network calls. It routes questions exactly the way
-  the agent network declares, and it refuses to invent prices or availability.
+  the agent network declares, and it quotes prices and stock only from the catalog.
 
 ## What is in this folder
 

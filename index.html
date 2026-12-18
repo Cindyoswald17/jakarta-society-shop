@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jakarta Society Shop — Agentic Shopfront (Demo)</title>
-<meta name="description" content="Static agentic shopfront for an RGB keyboard and a small watch collection. Price on request, stock to confirm, demo orders only.">
+<meta name="description" content="Static agentic shopfront for an RGB keyboard and a small watch collection. Published IDR prices, in stock at the store, demo orders only.">
 <link rel="agent-manifest" href="agent-manifest.json">
 <link rel="alternate" type="application/json" href="catalog.json" title="Product catalog">
 <style>
@@ -107,12 +107,12 @@
     <p class="lede">A small, honest shopfront: one RGB keyboard and a watch collection —
       Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, Guess,
       Seiko, Casio Marine Gear, and a vintage Metic. Browse as a human, or talk to the
-      shop agent. Prices are not published and stock is not published — the agent will
-      tell you exactly that instead of inventing numbers.</p>
+      shop agent. Prices are published in Rupiah and every item is
+      available in store — the agent answers from the catalog instead of inventing numbers.</p>
     <ul class="badges" aria-label="Shop policies">
       <li class="badge demo">DEMO agent — no key required</li>
-      <li class="badge">Price on request</li>
-      <li class="badge">Stock to confirm</li>
+      <li class="badge">Published IDR prices</li>
+      <li class="badge">In stock at the store</li>
       <li class="badge">Orders are simulations only</li>
     </ul>
     <nav class="machine" aria-label="Machine-readable files">
@@ -131,8 +131,8 @@
     <section class="panel" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Catalog</h2>
       <p class="sub">Rendered live from <a href="catalog.json">catalog.json</a>.
-        Every item is <strong>price on request</strong> with <strong>stock to confirm</strong> —
-        confirm both with the seller before any real purchase. Product images are
+        Every item shows its <strong>price in Rupiah</strong> and is <strong>in stock at the store</strong> —
+        confirm the final deal with the seller before any real purchase. Product images are
         <strong>illustrations</strong>, not photos of the actual items.</p>
       <div id="catalog" class="cards" aria-live="polite">
         <p class="hint">Loading catalog…</p>
@@ -144,7 +144,7 @@
         <h2 id="agent-heading">Shop agent</h2>
         <p class="sub" id="agent-mode">Mode: <strong>DEMO</strong> — deterministic local agent
           (<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls.
-          It never invents prices or stock.</p>
+          It answers prices and stock only from the catalog.</p>
         <div class="chips" role="group" aria-label="Suggested questions">
           <button type="button" class="chip" data-ask="What watches do you have?">What watches do you have?</button>
           <button type="button" class="chip" data-ask="Price of Casio AW80?">Price of Casio AW80?</button>
@@ -348,7 +348,7 @@
         "Demo-order consent and honesty rules still apply to site actions."
       : "Mode: <strong>DEMO</strong> — deterministic local agent " +
         "(<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls. " +
-        "It never invents prices or stock.";
+        "It answers prices and stock only from the catalog.";
   }
 
   function ask(message) {
@@ -458,8 +458,7 @@
     }
     addMessage("agent", "shop_assistant · DEMO",
       "Hello, welcome to Jakarta Society Shop. I am running in DEMO mode (deterministic, no key). " +
-      "Ask me what is in the catalog, about a price (always price on request), about stock " +
-      "(always to confirm), or say \"demo order <item>\" for a simulated order.");
+      "Ask me what is in the catalog, about a price, about stock, or say \"demo order <item>\" for a simulated order.");
     var saved = runtime.loadByokConfig();
     if (saved) {
       document.getElementById("byok-endpoint").value = saved.endpoint || "";

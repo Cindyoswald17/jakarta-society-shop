@@ -412,18 +412,16 @@
       if (!item) {
         return this._reply(["shop_assistant", "catalog_agent"],
           "Which item do you mean? Available items: " + names + ". " +
-          "Note: all prices are price on request and stock must be confirmed with the seller.");
+          "Note: prices are published in Rupiah and items are in stock at the store.");
       }
       var parts = [];
       if (wantsPrice) {
         var price = this.executeAction("get_price", { item_id: item.id });
-        parts.push(price.item_name + ": " + price.price_label +
-          " — the seller has not published a price, so I will not invent one.");
+        parts.push(price.item_name + ": " + price.price_label + " (published price in Rupiah).");
       }
       if (wantsStock) {
         var stock = this.executeAction("check_stock", { item_id: item.id });
-        parts.push(stock.item_name + ": " + stock.stock_label +
-          " — availability must be confirmed with the seller before any real purchase.");
+        parts.push(stock.item_name + ": " + stock.stock_label + " — available at Jakarta Society Shop.");
       }
       return this._reply(["shop_assistant", "catalog_agent"], parts.join(" "));
     }
@@ -441,7 +439,7 @@
       return this._reply(["shop_assistant", "catalog_agent"],
         (greeting ? "Hello, and welcome to Jakarta Society Shop. " : "") +
         "Here is the current catalog: " + names + ". " +
-        "Every item is price on request and stock must be confirmed with the seller. " +
+        "Prices are published in Rupiah and every item is in stock at the store. " +
         "Ask about an item, its price, or its stock — or say \"demo order <item>\" for a simulated order.");
     }
 
@@ -523,11 +521,11 @@
     this.beginTurn();
     this._spendStep("shop_assistant.byok");
     var catalogSummary = (this.catalog.items || []).map(function (i) {
-      return i.name + " (" + i.id + ") — " + i.price_label + ", " + i.stock_label;
+      return i.name + " (" + i.id + ") — " + i.price_label + ", " + i.stock_label + ". " + i.description;
     }).join("\n");
     var system = "You are shop_assistant for Jakarta Society Shop. Catalog:\n" + catalogSummary +
-      "\nPrices are NOT published: always say price on request, never invent a number. " +
-      "Stock is NOT published: always say stock must be confirmed with the seller. " +
+      "\nPrices are published in Rupiah in the catalog above: quote them exactly, never invent a different number. " +
+      "All items are in stock at the store. " +
       "Orders on this site are DEMO simulations only. Be concise and honest about unknowns.";
     this.log("byok.request", { endpoint: config.endpoint, model: config.model, apiKey: "[redacted]" });
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
