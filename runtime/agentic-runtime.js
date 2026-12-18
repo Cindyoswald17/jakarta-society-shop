@@ -166,6 +166,12 @@
       if (!item.name) errors.push(path + ".name: required");
       if (!item.price_label) errors.push(path + ".price_label: required (honest price status)");
       if (!item.stock_label) errors.push(path + ".stock_label: required (honest stock status)");
+      if (typeof item.price !== "number" || !(item.price > 0)) {
+        errors.push(path + ".price: required positive number (published IDR price)");
+      }
+      if (item.currency !== "IDR") errors.push(path + ".currency: must be \"IDR\"");
+      if (item.condition !== "new") errors.push(path + ".condition: must be \"new\" (brand new stock)");
+      if (item.availability !== "in_stock") errors.push(path + ".availability: must be \"in_stock\"");
     });
     return { ok: errors.length === 0, errors: errors, itemCount: catalog.items.length };
   }
@@ -324,12 +330,14 @@
     if (name === "check_stock") {
       result = {
         item_id: item.id, item_name: item.name,
-        stock: item.stock, stock_label: item.stock_label, known: item.stock !== null
+        stock: item.stock, stock_label: item.stock_label, known: item.stock !== null,
+        availability: item.availability || null, condition: item.condition || null
       };
     } else if (name === "get_price") {
       result = {
         item_id: item.id, item_name: item.name,
-        price: item.price, price_label: item.price_label, known: item.price !== null
+        price: item.price, price_label: item.price_label, known: item.price !== null,
+        currency: item.currency || "IDR", condition: item.condition || null
       };
     } else if (name === "create_demo_order") {
       var quantity = Math.floor(Number(input.quantity || 1));
@@ -345,6 +353,11 @@
         quantity: quantity,
         customer_name: input.customer_name ? String(input.customer_name).slice(0, 60) : null,
         price_label: item.price_label,
+        currency: item.currency || "IDR",
+        unit_price: item.price,
+        total_price_label: typeof item.price === "number"
+          ? "Rp" + String(item.price * quantity).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+          : item.price_label,
         stock_label: item.stock_label,
         payment_taken: false,
         real_order_placed: false,
@@ -391,6 +404,30 @@
     var greeting = /^(hi|hello|hey|halo|hai|good (morning|afternoon|evening))\b/.test(lower);
 
     var names = (this.catalog.items || []).map(function (i) { return i.name; }).join(", ");
+    var wantsCheapest = /\b(cheapest|termurah|paling murah|lowest price)\b/.test(lower);
+    var wantsPriciest = /\b(most expensive|priciest|termahal|paling mahal|highest price)\b/.test(lower);
+    var wantsHowItWorks = /\b(how (does|do) (this|it|the agent)|byok|bring your own key|consent|api key|demo mode|how it works|cara kerja)\b/.test(lower);
+
+    if (wantsCheapest || wantsPriciest) {
+      this._spendStep("catalog_agent");
+      var sorted = (this.catalog.items || []).slice().sort(function (a, b) { return a.price - b.price; });
+      var pick = wantsCheapest ? sorted[0] : sorted[sorted.length - 1];
+      return this._reply(["shop_assistant", "catalog_agent"],
+        "The " + (wantsCheapest ? "cheapest" : "most expensive") + " item is " + pick.name +
+        " at " + pick.price_label + " (brand new, " + pick.stock_label.toLowerCase() + "). " +
+        pick.description);
+    }
+
+    if (wantsHowItWorks) {
+      return this._reply(["shop_assistant"],
+        "How this agent site works: shop_assistant delegates catalog, price, and stock questions to " +
+        "catalog_agent, and demo-order requests to order_agent. Read actions are check_stock and get_price. " +
+        "The only write action, create_demo_order, is a local DEMO simulation and runs only after you " +
+        "explicitly consent in the confirmation dialog — no payment is taken and no real order is placed. " +
+        "Demo mode is deterministic and needs no key. Optionally, BYOK lets you use your own " +
+        "OpenAI-compatible endpoint; your key stays in this browser's localStorage, is sent only to " +
+        "your endpoint, and is never shared with peers or written to the log.");
+    }
 
     if (wantsOrder) {
       this._spendStep("order_agent");
@@ -417,7 +454,7 @@
       var parts = [];
       if (wantsPrice) {
         var price = this.executeAction("get_price", { item_id: item.id });
-        parts.push(price.item_name + ": " + price.price_label + " (published price in Rupiah).");
+        parts.push(price.item_name + ": " + price.price_label + " (published price in Rupiah, brand new).");
       }
       if (wantsStock) {
         var stock = this.executeAction("check_stock", { item_id: item.id });
@@ -503,8 +540,12 @@
       front_man: "shop_assistant",
       message: String(message || "").slice(0, this.limits.maxMessageChars),
       catalog_item_ids: (this.catalog.items || []).map(function (i) { return i.id; }),
-      price_policy: "price_on_request",
-      stock_policy: "confirm_with_seller",
+      catalog_url: "https://cindyoswald17.github.io/jakarta-society-shop/catalog.json",
+      actions_url: "https://cindyoswald17.github.io/jakarta-society-shop/actions.json",
+      currency: "IDR",
+      condition_policy: "brand_new",
+      price_policy: "published_idr_prices",
+      stock_policy: "in_stock_at_store",
       order_policy: "demo_simulation_only"
     });
   };

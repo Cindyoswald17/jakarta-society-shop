@@ -1,0 +1,31 @@
+# Jakarta Society Shop
+
+> Static agentic shopfront for the Open Agentic Web Challenge. Brand new RGB keyboard and watch collection, published prices in Indonesian Rupiah, in stock at the store. Orders on this site are DEMO simulations only; no payment is taken and no real order is placed. Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items; other product images are illustrations.
+
+## Agent discovery
+
+- Agent manifest: https://cindyoswald17.github.io/jakarta-society-shop/agent-manifest.json
+- Agent network (shop_assistant -> catalog_agent / order_agent): https://cindyoswald17.github.io/jakarta-society-shop/jakarta_shop.network.json
+- Catalog: https://cindyoswald17.github.io/jakarta-society-shop/catalog.json
+- Actions (check_stock, get_price read; create_demo_order write with consent): https://cindyoswald17.github.io/jakarta-society-shop/actions.json
+- Links index: https://cindyoswald17.github.io/jakarta-society-shop/links.json
+
+## Catalog (brand new, in stock at the store)
+
+- RGB Keyboard (keyboard-rgb): Rp85.000 — Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.
+- Poljot Signal (watch-poljot-signal): Rp2.500.000 — Brand new Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
+- Casio AW80 (watch-casio-aw80): Rp650.000 — Brand new Casio AW80 analog-digital watch combining analog hands with a digital display; typical AW80 variants include world time, telememo, alarms, and an illuminator light. A practical everyday watch; exact variant is confirmed with the seller. In stock at Jakarta Society Shop.
+- Swiss Army Watch (watch-swiss-army): Rp750.000 — Brand new Swiss Army style men's watch with a sporty field-watch look suited to daily wear. Exact model, movement type, and case size are confirmed with the seller, as Swiss Army watches come in many variants. In stock at Jakarta Society Shop.
+- Alexandre Christie Watch (watch-alexandre-christie): Rp1.200.000 — Brand new Alexandre Christie men's fashion watch, a popular Indonesian-market brand known for bold chronograph and dress-sport designs. Exact model reference and box contents are confirmed with the seller. In stock at Jakarta Society Shop.
+- Emporio Armani Watch (watch-emporio-armani): Rp2.500.000 — Brand new Emporio Armani fashion watch with a clean, dressy designer look for formal and smart-casual wear. Exact model reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
+- Guess Watch (watch-guess): Rp1.500.000 — Brand new Guess fashion watch with a bold, modern designer style that works as an everyday statement piece. Exact model and case size are confirmed with the seller. In stock at Jakarta Society Shop.
+- Seiko Watch (watch-seiko): Rp1.800.000 — Brand new Seiko watch from Japan's best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.
+- Casio Marine Gear (watch-casio-marine-gear): Rp1.500.000 — Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.
+- Metic Antik (Vintage Metic) (watch-metic-antik): Rp750.000 — Brand new vintage-style Metic automatic watch with old-school mechanical character for collectors who like classic pieces. Exact model details are confirmed with the seller. In stock at Jakarta Society Shop.
+
+## Policies
+
+- Prices: published in IDR, quote exactly from catalog.json.
+- Stock: in stock at the store for every item.
+- Orders: demo simulations only, explicit user consent required before the write action.
+- BYOK: visitor key stays in their browser localStorage, never shared with peers or logged.

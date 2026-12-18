@@ -25,12 +25,13 @@ every item is the seller's own stock, available in store:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Responsive, accessible human UI: catalog grid, agent chat, BYOK panel, consent modal, runtime log. No external assets. |
+| `index.html` | Responsive, accessible human UI: catalog grid, agent chat, BYOK panel, consent modal, FAQ, runtime log, Open Graph metadata, and schema.org structured data (Store, Product offers in IDR, FAQPage) matching `catalog.json`. No external assets. |
 | `agent-manifest.json` | Discovery manifest: `networks` (name / front_man / hocon), router metadata, and the peer policy. |
 | `jakarta_shop.network.json` | Neuro SAN-style agent network: `metadata` plus a `tools` array. The front agent `shop_assistant` delegates to `catalog_agent` and `order_agent`; every tool carries a function description, instructions, delegated tools, and JSON Schema inputs. |
 | `catalog.json` | Structured catalog (10 items) with honest `price_label` / `stock_label` fields and an `image` illustration per item (SVG in `images/`, labelled illustration — not a photo of the actual item). |
 | `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `create_demo_order` (write, consent required). |
 | `links.json` | Machine-readable index of the site's documents. |
+| `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler and agent discovery: sitemap with catalog anchors, robots policy, and a plain-text site summary for LLM/agent readers. |
 | `runtime/agentic-runtime.js` | Original client-side runtime (see below). |
 | `LICENSE` | MIT License. |
 

@@ -19,11 +19,14 @@
         "gaming",
         "electronics"
       ],
-      "image": "images/keyboard-rgb.svg",
-      "image_alt": "Illustration of RGB Keyboard (not a photo of the actual item)",
-      "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
+      "image": "images/keyboard-rgb-photo.svg",
+      "image_alt": "Photo of the actual RGB mechanical keyboard (K61) with its box",
+      "image_note": "Real photo of the actual item, provided by the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "keyboard-rgb",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#keyboard-rgb",
+      "image_type": "photo"
     },
     {
       "availability": "in_stock",
@@ -47,7 +50,10 @@
       "image_alt": "Illustration of Poljot Signal (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-poljot-signal",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-poljot-signal",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -71,7 +77,10 @@
       "image_alt": "Illustration of Casio AW80 (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-casio-aw80",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-casio-aw80",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -93,7 +102,10 @@
       "image_alt": "Illustration of Swiss Army Watch (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-swiss-army",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-swiss-army",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -115,7 +127,10 @@
       "image_alt": "Illustration of Alexandre Christie Watch (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-alexandre-christie",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-alexandre-christie",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -138,7 +153,10 @@
       "image_alt": "Illustration of Emporio Armani Watch (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-emporio-armani",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-emporio-armani",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -157,11 +175,14 @@
         "guess",
         "fashion"
       ],
-      "image": "images/watch-guess.svg",
-      "image_alt": "Illustration of Guess Watch (not a photo of the actual item)",
-      "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
+      "image": "images/watch-guess-photo.svg",
+      "image_alt": "Photo of the actual Guess Gc watch with blue dial and black rubber strap",
+      "image_note": "Real photo of the actual item, provided by the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-guess",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-guess",
+      "image_type": "photo"
     },
     {
       "availability": "in_stock",
@@ -183,7 +204,10 @@
       "image_alt": "Illustration of Seiko Watch (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-seiko",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-seiko",
+      "image_type": "illustration"
     },
     {
       "availability": "in_stock",
@@ -202,11 +226,14 @@
         "casio",
         "marine-gear"
       ],
-      "image": "images/watch-casio-marine-gear.svg",
-      "image_alt": "Illustration of Casio Marine Gear (not a photo of the actual item)",
-      "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
+      "image": "images/watch-casio-marine-gear-photo.svg",
+      "image_alt": "Photo of the actual Casio Marine Gear watch",
+      "image_note": "Real photo of the actual item, provided by the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-casio-marine-gear",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-casio-marine-gear",
+      "image_type": "photo"
     },
     {
       "availability": "in_stock",
@@ -231,7 +258,10 @@
       "image_alt": "Illustration of Metic Antik (Vintage Metic) (not a photo of the actual item)",
       "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
       "currency": "IDR",
-      "condition": "new"
+      "condition": "new",
+      "sku": "watch-metic-antik",
+      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-metic-antik",
+      "image_type": "illustration"
     }
   ],
   "schema_version": "1.0.0",
@@ -241,7 +271,8 @@
     "name": "Jakarta Society Shop",
     "order_note": "Orders created through this site are DEMO simulations only. No payment is taken and no real order is placed.",
     "stock_note": "All items are owned by the seller and available in store at Jakarta Society Shop. Stock is limited, so confirm before any real purchase.",
-    "image_note": "Product images are illustrations, not photos of the actual items.",
-    "condition_note": "All items are brand new and available in store at Jakarta Society Shop."
+    "image_note": "Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items provided by the seller. Other product images are illustrations, not photos of the actual items.",
+    "condition_note": "All items are brand new and available in store at Jakarta Society Shop.",
+    "url": "https://cindyoswald17.github.io/jakarta-society-shop/"
   }
 }
