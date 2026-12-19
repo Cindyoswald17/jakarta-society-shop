@@ -316,7 +316,7 @@
           "name": "Are the prices and stock real?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Prices are published in Indonesian Rupiah and every item is brand new and in stock at the store. Product images are illustrations, not photos of the actual items, and the final deal is confirmed with the seller before any real purchase."
+            "text": "Prices are published in Indonesian Rupiah and every item is brand new and in stock at the store. Three products show real photos of the actual items provided by the seller: the Keyboard RGB K61, the Guess watch, and the Casio Marine Gear. The other seven products show clearly labelled illustrations, not photos of the actual items. The final deal is confirmed with the seller before any real purchase."
           }
         }
       ]
@@ -453,12 +453,111 @@
   <div class="grid">
     <section class="panel" aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Catalog</h2>
-      <p class="sub">Rendered live from <a href="catalog.json">catalog.json</a>.
+      <p class="sub">Static cards below match <a href="catalog.json">catalog.json</a> and are refreshed live from it when JavaScript is on, so the catalog is readable either way.
         Every item shows its <strong>price in Rupiah</strong> and is <strong>in stock at the store</strong> —
         confirm the final deal with the seller before any real purchase. Keyboard RGB, Guess, and Casio Marine Gear show <strong>real photos</strong>;
         other product images are <strong>illustrations</strong>, not photos of the actual items.</p>
       <div id="catalog" class="cards" aria-live="polite">
-        <p class="hint">Loading catalog…</p>
+        <article class="card" id="keyboard-rgb">
+          <figure class="product"><img src="images/keyboard-rgb-photo.svg" alt="Photo of the actual RGB mechanical keyboard (K61) with its box" loading="lazy" width="800" height="600"><figcaption>Real photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">RK</div>
+          <div class="cat">electronics</div>
+          <h3>RGB Keyboard</h3>
+          <p>Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp85.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for RGB Keyboard">Demo order</button>
+        </article>
+        <article class="card" id="watch-poljot-signal">
+          <figure class="product"><img src="images/watch-poljot-signal.svg" alt="Illustration of Poljot Signal (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">PS</div>
+          <div class="cat">watches</div>
+          <h3>Poljot Signal</h3>
+          <p>Brand new Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp2.500.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Poljot Signal">Demo order</button>
+        </article>
+        <article class="card" id="watch-casio-aw80">
+          <figure class="product"><img src="images/watch-casio-aw80.svg" alt="Illustration of Casio AW80 (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">CA</div>
+          <div class="cat">watches</div>
+          <h3>Casio AW80</h3>
+          <p>Brand new Casio AW80 analog-digital watch combining analog hands with a digital display; typical AW80 variants include world time, telememo, alarms, and an illuminator light. A practical everyday watch; exact variant is confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp650.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Casio AW80">Demo order</button>
+        </article>
+        <article class="card" id="watch-swiss-army">
+          <figure class="product"><img src="images/watch-swiss-army.svg" alt="Illustration of Swiss Army Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">SA</div>
+          <div class="cat">watches</div>
+          <h3>Swiss Army Watch</h3>
+          <p>Brand new Swiss Army style men&#x27;s watch with a sporty field-watch look suited to daily wear. Exact model, movement type, and case size are confirmed with the seller, as Swiss Army watches come in many variants. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp750.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Swiss Army Watch">Demo order</button>
+        </article>
+        <article class="card" id="watch-alexandre-christie">
+          <figure class="product"><img src="images/watch-alexandre-christie.svg" alt="Illustration of Alexandre Christie Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">AC</div>
+          <div class="cat">watches</div>
+          <h3>Alexandre Christie Watch</h3>
+          <p>Brand new Alexandre Christie men&#x27;s fashion watch, a popular Indonesian-market brand known for bold chronograph and dress-sport designs. Exact model reference and box contents are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp1.200.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Alexandre Christie Watch">Demo order</button>
+        </article>
+        <article class="card" id="watch-emporio-armani">
+          <figure class="product"><img src="images/watch-emporio-armani.svg" alt="Illustration of Emporio Armani Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">EA</div>
+          <div class="cat">watches</div>
+          <h3>Emporio Armani Watch</h3>
+          <p>Brand new Emporio Armani fashion watch with a clean, dressy designer look for formal and smart-casual wear. Exact model reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp2.500.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Emporio Armani Watch">Demo order</button>
+        </article>
+        <article class="card" id="watch-guess">
+          <figure class="product"><img src="images/watch-guess-photo.svg" alt="Photo of the actual Guess Gc watch with blue dial and black rubber strap" loading="lazy" width="800" height="600"><figcaption>Real photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">GW</div>
+          <div class="cat">watches</div>
+          <h3>Guess Watch</h3>
+          <p>Brand new Guess fashion watch with a bold, modern designer style that works as an everyday statement piece. Exact model and case size are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp1.500.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Guess Watch">Demo order</button>
+        </article>
+        <article class="card" id="watch-seiko">
+          <figure class="product"><img src="images/watch-seiko.svg" alt="Illustration of Seiko Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">SW</div>
+          <div class="cat">watches</div>
+          <h3>Seiko Watch</h3>
+          <p>Brand new Seiko watch from Japan&#x27;s best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp1.800.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Seiko Watch">Demo order</button>
+        </article>
+        <article class="card" id="watch-casio-marine-gear">
+          <figure class="product"><img src="images/watch-casio-marine-gear-photo.svg" alt="Photo of the actual Casio Marine Gear watch" loading="lazy" width="800" height="600"><figcaption>Real photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">CM</div>
+          <div class="cat">watches</div>
+          <h3>Casio Marine Gear</h3>
+          <p>Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp1.500.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Casio Marine Gear">Demo order</button>
+        </article>
+        <article class="card" id="watch-metic-antik">
+          <figure class="product"><img src="images/watch-metic-antik.svg" alt="Illustration of Metic Antik (Vintage Metic) (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
+          <div class="monogram" aria-hidden="true">MA</div>
+          <div class="cat">watches</div>
+          <h3>Metic Antik (Vintage Metic)</h3>
+          <p>Brand new vintage-style Metic automatic watch with old-school mechanical character for collectors who like classic pieces. Exact model details are confirmed with the seller. In stock at Jakarta Society Shop.</p>
+          <div class="cond">Brand new</div>
+          <div class="price-row"><span class="price">Rp750.000</span><span class="stock">In stock at the store</span></div>
+          <button type="button" aria-label="Create a demo order simulation for Metic Antik (Vintage Metic)">Demo order</button>
+        </article>
       </div>
       <noscript>
         <p class="hint">JavaScript is off, so here is the catalog in plain text.
@@ -843,12 +942,7 @@
       byokStatus.className = "status";
     }
   }).catch(function (err) {
-    catalogEl.innerHTML = "";
-    var p = document.createElement("p");
-    p.className = "hint";
-    p.textContent = "Could not load the shop data (" + err.message + "). " +
-      "Serve this folder over HTTP, for example: python3 -m http.server 8000";
-    catalogEl.appendChild(p);
+    /* Keep the static catalog cards visible if live data fails to load. */
     chatStatus.textContent = err.message;
     chatStatus.className = "status err";
     logEl.textContent = "Runtime failed to initialise: " + err.message;
