@@ -47,7 +47,7 @@ document.getElementById("origin").textContent = location.origin;
     log("  -> site: " + discovery.site + ", peer access: " + discovery.peer_policy.access);
     log("GET " + base + discovery.endpoints.manifest);
     const manifest = await (await fetch(base + discovery.endpoints.manifest)).json();
-    log("  -> manifest ok, peer write actions: " + JSON.stringify(manifest.peer_policy.write_actions));
+    log("  -> manifest ok, peer write actions: " + JSON.stringify(manifest.peer_policy.allow_peer_write_actions));
     log("GET " + base + discovery.endpoints.catalog);
     const catalog = await (await fetch(base + discovery.endpoints.catalog)).json();
     const items = catalog.products || catalog.items || catalog;
