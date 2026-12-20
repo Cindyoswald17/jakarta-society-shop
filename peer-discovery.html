@@ -31,7 +31,7 @@ fetch them cross-origin.</p>
 <h2>Discovery steps</h2>
 <ol>
   <li><code>GET https://cindyoswald17.github.io/jakarta-society-shop/discovery.json</code>
-      — endpoints, peer policy, and the zero-key demo note.</li>
+      — endpoints, peer policy, and the zero-key built-in agent note.</li>
   <li><code>GET …/agent-manifest.json</code> — <code>router.discovery</code> names the
       manifest, network, catalog, actions, and links documents;
       <code>peer_policy</code> is the authoritative peer contract.</li>
@@ -60,26 +60,27 @@ const actions   = await (await fetch(base + discovery.endpoints.actions)).json()
   <tr><td>Read manifest, network, catalog, actions, links</td><td>Yes — public documents</td></tr>
   <tr><td><code>check_stock</code>, <code>get_price</code> (read actions)</td>
       <td>Yes — answers come from <code>catalog.json</code> exactly</td></tr>
-  <tr><td><code>create_demo_order</code> (write action)</td>
-      <td><strong>No — never exposed to peers.</strong> It is a local DEMO simulation that
-      runs only in the local user's browser after explicit consent in a confirmation
-      dialog. No payment is taken and no real order is placed.</td></tr>
+  <tr><td><code>prepare_whatsapp_order</code> (write action)</td>
+      <td><strong>No — never exposed to peers.</strong> Ordering is done by a human
+      buyer with the seller on WhatsApp; locally it only prepares that WhatsApp link
+      after explicit consent in a confirmation dialog. No payment is taken on this site.</td></tr>
   <tr><td>Visitor BYOK keys / user messages</td>
       <td>Never shared. A BYOK key stays in the visitor's browser
       <code>localStorage</code> and is sent only to the endpoint the visitor configured.</td></tr>
 </table>
 
-<h2>Live cross-origin peer demo</h2>
+<h2>Live cross-origin peer check</h2>
 <p>See it working from a genuinely different origin:
-<a href="https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-demo.html">the peer demo page</a> is served from a CDN origin, fetches
+<a href="https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-check.html">the peer check page</a> is served from a CDN origin, fetches
 this shop's <code>discovery.json</code>, manifest, and catalog cross-origin,
 and renders the live products and prices it discovers. It holds no copy of
 the catalog.</p>
 
-<h2>Zero-key demo</h2>
+<h2>Zero-key built-in agent</h2>
 <p>Judges and peer agents can also just open <a href="index.html">the shop</a>:
-the built-in agent runs in a clearly labelled <strong>deterministic demo mode with
-no API key at all</strong>, answering from the catalog and declared actions.
+the built-in agent runs <strong>deterministically with no API key at all</strong>,
+answering from the catalog and declared actions. Real orders go to the seller on
+WhatsApp from the product cards or through the agent with consent.
 BYOK (bring your own key) is an optional upgrade, never a requirement.</p>
 
 <p>Validate all of the above locally with the reusable validator:

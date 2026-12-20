@@ -143,8 +143,8 @@ def validate(root):
         )
         router = manifest.get("router") or {}
         report.add(
-            router.get("default_mode") == "demo_deterministic",
-            "router default mode is zero-key deterministic demo",
+            router.get("default_mode") == "local_deterministic",
+            "router default mode is zero-key deterministic built-in agent",
             str(router.get("default_mode")),
         )
         for label, rel in (router.get("discovery") or {}).items():

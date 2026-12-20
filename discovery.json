@@ -45,7 +45,7 @@
     "share_stock": "in_stock_at_store",
     "share_user_messages_with_peers": false,
     "write_actions": [],
-    "write_note": "create_demo_order is a local DEMO simulation. It is not exposed to peers: it runs only in the local user's browser after explicit consent in a confirmation dialog. No payment is taken and no real order is placed."
+    "write_note": "prepare_whatsapp_order is not exposed to peers: ordering is done by a human buyer with the seller on WhatsApp (wa.me/628139445956), and the local action only prepares that WhatsApp link after explicit consent in a confirmation dialog. No payment is taken on this site."
   },
   "schema_version": "1.0.0",
   "site": "Jakarta Society Shop",
@@ -54,9 +54,9 @@
     "tool": "tools/validate_agentic_site.py",
     "usage": "python3 tools/validate_agentic_site.py ."
   },
-  "zero_key_demo": {
-    "label": "DEMO — deterministic local agent, no model key required",
-    "mode": "demo_deterministic",
+  "zero_key_agent": {
+    "label": "Built-in agent — deterministic, zero-key, no model key required",
+    "mode": "local_deterministic",
     "note": "The shop agent on index.html runs with no API key at all: deterministic routing over catalog.json and actions.json. BYOK (bring your own key) is an optional upgrade; the key stays in the visitor's browser localStorage and is never sent to peers."
   }
 }

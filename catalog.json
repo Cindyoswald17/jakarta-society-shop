@@ -5,7 +5,6 @@
       "availability": "in_stock",
       "brand": null,
       "category": "electronics",
-      "demo_order_eligible": true,
       "description": "Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "keyboard-rgb",
       "name": "RGB Keyboard",
@@ -26,13 +25,15 @@
       "condition": "new",
       "sku": "keyboard-rgb",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#keyboard-rgb",
-      "image_type": "photo"
+      "image_type": "photo",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20RGB%20Keyboard%20%28baru%29%20seharga%20Rp85.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Poljot",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-poljot-signal",
       "name": "Poljot Signal",
@@ -53,13 +54,15 @@
       "condition": "used",
       "sku": "watch-poljot-signal",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-poljot-signal",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Poljot%20Signal%20%28bekas%29%20seharga%20Rp2.500.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Casio",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Casio AW80 analog-digital watch combining analog hands with a digital display; typical AW80 variants include world time, telememo, alarms, and an illuminator light. Condition confirmed by the seller: used, with scratches and a replaced strap. Shop selling price Rp650.000; stock is confirmed with the seller.",
       "id": "watch-casio-aw80",
       "name": "Casio AW80",
@@ -80,13 +83,15 @@
       "condition": "used",
       "sku": "watch-casio-aw80",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-casio-aw80",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Casio%20AW80%20%28bekas%2C%20lecet%2C%20strap%20diganti%29%20seharga%20Rp650.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Swiss Army",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Swiss Army style men's watch with a sporty field-watch look suited to daily wear. Exact model, movement type, and case size are confirmed with the seller, as Swiss Army watches come in many variants. In stock at Jakarta Society Shop.",
       "id": "watch-swiss-army",
       "name": "Swiss Army Watch",
@@ -105,13 +110,15 @@
       "condition": "used",
       "sku": "watch-swiss-army",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-swiss-army",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Swiss%20Army%20Watch%20%28bekas%29%20seharga%20Rp750.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Alexandre Christie",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Alexandre Christie men's fashion watch, a popular Indonesian-market brand known for bold chronograph and dress-sport designs. Exact model reference and box contents are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-alexandre-christie",
       "name": "Alexandre Christie Watch",
@@ -130,13 +137,15 @@
       "condition": "used",
       "sku": "watch-alexandre-christie",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-alexandre-christie",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Alexandre%20Christie%20Watch%20%28bekas%29%20seharga%20Rp1.200.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Emporio Armani",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Emporio Armani fashion watch with a clean, dressy designer look for formal and smart-casual wear. Exact model reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-emporio-armani",
       "name": "Emporio Armani Watch",
@@ -156,13 +165,15 @@
       "condition": "used",
       "sku": "watch-emporio-armani",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-emporio-armani",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Emporio%20Armani%20Watch%20%28bekas%29%20seharga%20Rp2.500.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Guess",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Brand new Guess fashion watch with a bold, modern designer style that works as an everyday statement piece. Exact model and case size are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-guess",
       "name": "Guess Watch",
@@ -182,13 +193,15 @@
       "condition": "new",
       "sku": "watch-guess",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-guess",
-      "image_type": "photo"
+      "image_type": "photo",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Guess%20Watch%20%28baru%29%20seharga%20Rp1.500.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Seiko",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used Seiko watch from Japan's best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-seiko",
       "name": "Seiko Watch",
@@ -207,13 +220,15 @@
       "condition": "used",
       "sku": "watch-seiko",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-seiko",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Seiko%20Watch%20%28bekas%29%20seharga%20Rp1.800.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Casio",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-casio-marine-gear",
       "name": "Casio Marine Gear",
@@ -233,13 +248,15 @@
       "condition": "new",
       "sku": "watch-casio-marine-gear",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-casio-marine-gear",
-      "image_type": "photo"
+      "image_type": "photo",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Casio%20Marine%20Gear%20%28baru%29%20seharga%20Rp1.500.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     },
     {
       "availability": "in_stock",
       "brand": "Metic",
       "category": "watches",
-      "demo_order_eligible": true,
       "description": "Used vintage-style Metic automatic watch with old-school mechanical character for collectors who like classic pieces. Exact model details are confirmed with the seller. In stock at Jakarta Society Shop.",
       "id": "watch-metic-antik",
       "name": "Metic Antik (Vintage Metic)",
@@ -261,18 +278,22 @@
       "condition": "used",
       "sku": "watch-metic-antik",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-metic-antik",
-      "image_type": "illustration"
+      "image_type": "illustration",
+      "whatsapp_order_eligible": true,
+      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Metic%20Antik%20%28Vintage%20Metic%29%20%28bekas%29%20seharga%20Rp750.000%20x1.%20Masih%20tersedia%3F",
+      "order_channel": "whatsapp"
     }
   ],
   "schema_version": "1.0.0",
   "shop": {
-    "currency_note": "Prices are published in Indonesian Rupiah (IDR), set at fair new-item market levels in Indonesia. Confirm the final price with the seller before any real purchase.",
+    "currency_note": "Prices are published in Indonesian Rupiah (IDR). Confirm the final price and stock with the seller on WhatsApp before paying.",
     "locale": "en-ID",
     "name": "Jakarta Society Shop",
-    "order_note": "Orders created through this site are DEMO simulations only. No payment is taken and no real order is placed.",
+    "order_note": "Real orders are placed by the buyer with the seller on WhatsApp (wa.me/628139445956). Each item's order_url opens WhatsApp with the product name, Rupiah price, and condition prefilled. No payment is taken on this site; payment and delivery are arranged between buyer and seller on WhatsApp.",
     "stock_note": "All items are owned by the seller and available in store at Jakarta Society Shop. Stock is limited, so confirm before any real purchase.",
     "image_note": "Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items provided by the seller. Other product images are illustrations, not photos of the actual items.",
-    "condition_note": "All items are brand new and available in store at Jakarta Society Shop.",
-    "url": "https://cindyoswald17.github.io/jakarta-society-shop/"
+    "condition_note": "Condition is labelled per item: the seven illustration watches are used (Casio AW80 has scratches and a replaced strap); Keyboard RGB, Guess, and Casio Marine Gear are brand new.",
+    "url": "https://cindyoswald17.github.io/jakarta-society-shop/",
+    "whatsapp": "https://wa.me/628139445956"
   }
 }

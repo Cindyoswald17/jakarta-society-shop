@@ -89,6 +89,12 @@
       "rel": "validator",
       "title": "Reusable agentic-site manifest validator",
       "type": "text/x-python"
+    },
+    {
+      "href": "peer-check.html",
+      "rel": "peer-check",
+      "title": "Live cross-origin peer check (read-only)",
+      "type": "text/html"
     }
   ],
   "schema_version": "1.0.0",

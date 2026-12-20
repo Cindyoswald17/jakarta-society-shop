@@ -18,11 +18,15 @@ replaced strap; its stock is confirmed with the seller):
   stock is to confirm with the seller.
 - Each watch and the keyboard carry a detailed description with per-item
   condition notes (the seven illustration watches are used; see above).
-- Orders created here are **DEMO simulations only**. No payment is taken, no
-  real order is placed, and nothing is reserved.
-- The built-in agent runs in a clearly labelled **deterministic demo mode**
-  with no API key and no network calls. It routes questions exactly the way
-  the agent network declares, and it quotes prices and stock only from the catalog.
+- **Real orders go to the seller on WhatsApp**
+  (https://wa.me/628139445956). Every product card has an *Order via WhatsApp*
+  button prefilled with the product name, Rupiah price, and condition, and the
+  shop agent prepares the same link after explicit consent. No payment is
+  taken on this site; payment and delivery are arranged between buyer and
+  seller on WhatsApp.
+- The built-in agent is **deterministic and zero-key** — no API key and no
+  network calls. It routes questions exactly the way the agent network
+  declares, and it quotes prices, condition, and stock only from the catalog.
 
 ## What is in this folder
 
@@ -32,12 +36,12 @@ replaced strap; its stock is confirmed with the seller):
 | `agent-manifest.json` | Discovery manifest: `networks` (name / front_man / hocon), router metadata, and the peer policy. |
 | `jakarta_shop.network.json` | Neuro SAN-style agent network: `metadata` plus a `tools` array. The front agent `shop_assistant` delegates to `catalog_agent` and `order_agent`; every tool carries a function description, instructions, delegated tools, and JSON Schema inputs. |
 | `catalog.json` | Structured catalog (10 items) with honest `price_label` / `stock_label` fields and an `image` per item (SVG in `images/`): three items show real photos of the actual item provided by the seller (Keyboard RGB K61, Guess, and Casio Marine Gear, `image_type: "photo"`), and the other seven show clearly labelled illustrations (`image_type: "illustration"` — not a photo of the actual item). |
-| `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `create_demo_order` (write, consent required). |
+| `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `prepare_whatsapp_order` (write, WhatsApp order link, consent required). |
 | `links.json` | Machine-readable index of the site's documents. |
-| `discovery.json` | Cross-origin peer discovery document: endpoints, CORS note, read-only peer policy (write actions are never exposed to peers), and the zero-key demo note. Consistent with `agent-manifest.json` `peer_policy` and `jakarta_shop.network.json`. |
-| `peer-demo.html` | Live cross-origin peer demo, served from a CDN origin (https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-demo.html): fetches `discovery.json` → manifest → catalog from the shop origin and renders live products/prices. Read-only, no key. |
+| `discovery.json` | Cross-origin peer discovery document: endpoints, CORS note, read-only peer policy (write actions are never exposed to peers), and the zero-key built-in agent note. Consistent with `agent-manifest.json` `peer_policy` and `jakarta_shop.network.json`. |
+| `peer-check.html` | Live cross-origin peer check, served from a CDN origin (https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-check.html): fetches `discovery.json` → manifest → catalog from the shop origin and renders live products/prices. Read-only, no key. |
 | `peer-discovery.html` | Human/agent guide to discovering this shop from another origin: fetch `discovery.json` → manifest → catalog → actions; peers may invoke only read actions. |
-| `verify.html` | "Verify in 2 minutes" judge checklist (demo, agentic files, catalog, consent, zero-key mode) with live checks that run the real runtime in the browser. |
+| `verify.html` | "Verify in 2 minutes" judge checklist (shop agent, agentic files, catalog, WhatsApp ordering with consent, zero-key mode) with live checks that run the real runtime in the browser. |
 | `tools/validate_agentic_site.py` | Reusable, dependency-free validator for this site's agentic documents (see below). |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler and agent discovery: sitemap with catalog anchors, robots policy, and a plain-text site summary for LLM/agent readers. |
 | `runtime/agentic-runtime.js` | Original client-side runtime (see below). |
@@ -52,7 +56,7 @@ visitor / peer agent
  shop_assistant          (front agent — routing only)
    ├── catalog_agent ──► check_stock (read)
    │                 └─► get_price   (read)
-   └── order_agent   ──► create_demo_order (write, local demo, consent required)
+   └── order_agent   ──► prepare_whatsapp_order (write, WhatsApp order link, consent required)
 ```
 
 The network definition lives in `jakarta_shop.network.json`. The runtime
@@ -66,16 +70,16 @@ are validated the same way, and any problem is surfaced in the UI and log.
 `runtime/agentic-runtime.js` is original code written for this site. It
 provides:
 
-- **Zero-key deterministic demo agent** — keyword/intent routing that mirrors
+- **Zero-key deterministic built-in agent** — keyword/intent routing that mirrors
   the declared network (`shop_assistant → catalog_agent / order_agent`).
   Judges can try the shop agent with **no API key at all**: answers are
-  deterministic, computed locally from `catalog.json` and `actions.json`,
-  and always labelled DEMO. BYOK remains an optional upgrade.
-- **Consent before writes** — `create_demo_order` is a write action. The
+  deterministic and computed locally from `catalog.json` and `actions.json`.
+  BYOK remains an optional upgrade.
+- **Consent before writes** — `prepare_whatsapp_order` is a write action. The
   runtime throws `ConsentRequiredError` unless consent is explicit, and the
   UI obtains that consent through a confirmation modal before executing.
 - **Execution limits** — maximum agent steps and action calls per turn,
-  message length cap, demo quantity cap (1–5), and a BYOK request timeout.
+  message length cap, order quantity cap (1–5), and a BYOK request timeout.
 - **Observable log** — every turn, action, consent request, and BYOK event is
   logged in the page, with secret redaction applied to all log details.
 - **Optional BYOK** — bring your own key for any OpenAI-compatible
@@ -88,8 +92,9 @@ provides:
 
 Peers may discover the site, read the public catalog, and invoke the read
 actions (`check_stock`, `get_price`). Peers may not invoke write actions:
-demo orders are local simulations that require explicit consent from the
-local user. BYOK keys and user messages are never shared with peers. The
+ordering is done by a human buyer with the seller on WhatsApp, and the local
+`prepare_whatsapp_order` action requires explicit consent from the local
+user. BYOK keys and user messages are never shared with peers. The
 authoritative policy is in `agent-manifest.json` under `peer_policy`.
 
 ## Run it locally
@@ -108,8 +113,8 @@ not work because the page fetches its JSON documents.
 Fastest path for judges: open
 [verify.html](https://cindyoswald17.github.io/jakarta-society-shop/verify.html)
 — a 2-minute checklist whose live panel fetches the agentic files, runs the
-real runtime, proves the zero-key demo is deterministic, and shows that
-`create_demo_order` refuses to execute without consent.
+real runtime, proves the zero-key built-in agent is deterministic, and shows that
+`prepare_whatsapp_order` refuses to execute without consent.
 
 ### Manifest validator (reusable)
 
@@ -141,26 +146,27 @@ $ python3 tools/validate_agentic_site.py .
 [PASS] jakarta_shop.network.json front_man is a declared tool — shop_assistant
 [PASS] peer policy: no peer write actions — []
 [PASS] peer policy: BYOK keys never shared
-[PASS] router default mode is zero-key deterministic demo — demo_deterministic
-[PASS] write action create_demo_order requires consent
+[PASS] router default mode is zero-key deterministic built-in agent — local_deterministic
+[PASS] write action prepare_whatsapp_order requires consent
 [PASS] catalog has items — 10 items
 [PASS] catalog image labelling summary — 3 real photos, 7 labelled illustrations
 [PASS] discovery peer policy: writes not exposed to peers — []
 [PASS] index.html JSON-LD prices match catalog.json — 10 products checked
-Result: 124 passed, 0 failed, 0 warnings
+Result: 125 passed, 0 failed, 0 warnings
 ```
 
 - Serve the folder and confirm each file returns HTTP 200.
 - The runtime is also loadable in Node (`require("./runtime/agentic-runtime.js")`)
-  so its validation, demo routing, consent enforcement, redaction, and peer
+  so its validation, built-in routing, consent enforcement, redaction, and peer
   payload rules can be unit-tested without a browser.
 
 ## Limitations
 
-- This is a static site: there is no backend, no accounts, no payments, and
-  no real inventory. Demo receipts are kept only in the visitor's browser.
+- This is a static site: there is no backend, no accounts, and no on-site
+  payments. Orders are placed with the seller on WhatsApp; payment and
+  delivery are arranged there.
 - BYOK quality depends entirely on the endpoint and model the visitor
-  configures; demo mode remains the honest, offline default.
+  configures; the built-in agent remains the honest, offline default.
 - Catalog descriptions intentionally avoid unverified specifics (exact
   references, condition, accessories) — those are for the seller to confirm.
 

@@ -1,7 +1,7 @@
 {
   "networks": [
     {
-      "description": "Neuro SAN-style agent network. The shop_assistant front agent delegates catalog questions to catalog_agent and demo-order requests to order_agent.",
+      "description": "Neuro SAN-style agent network. The shop_assistant front agent delegates catalog questions to catalog_agent and WhatsApp order requests to order_agent.",
       "front_man": "shop_assistant",
       "hocon": "jakarta_shop.network.json",
       "name": "jakarta_shop"
@@ -14,7 +14,7 @@
       "get_price"
     ],
     "allow_peer_write_actions": [],
-    "notes": "Peers may read the public catalog and invoke read actions. Demo orders are local simulations and require explicit consent from the local user in a confirmation modal. BYOK API keys never leave the user's browser except to the OpenAI-compatible endpoint the user configured, and are never sent to peers or written to logs.",
+    "notes": "Peers may read the public catalog and invoke read actions. Ordering is done by a human buyer with the seller on WhatsApp; prepare_whatsapp_order is never exposed to peers and requires explicit consent from the local user in a confirmation modal. BYOK API keys never leave the user's browser except to the OpenAI-compatible endpoint the user configured, and are never sent to peers or written to logs.",
     "share_byok_keys": false,
     "share_catalog": true,
     "share_prices": "published_idr_prices",
@@ -30,7 +30,7 @@
       "protocol": "openai_compatible_chat_completions",
       "supported": true
     },
-    "default_mode": "demo_deterministic",
+    "default_mode": "local_deterministic",
     "discovery": {
       "actions": "actions.json",
       "catalog": "catalog.json",
@@ -56,13 +56,15 @@
   },
   "schema_version": "1.0.0",
   "site": {
-    "description": "Static agentic shopfront for an RGB keyboard and a small watch collection. Prices are published in Indonesian Rupiah, all items are in stock at the store, and orders on this site are demo simulations only.",
+    "description": "Static agentic shopfront for an RGB keyboard and a small watch collection. Prices are published in Indonesian Rupiah, condition is labelled per item, and real orders are placed with the seller on WhatsApp.",
     "homepage": "index.html",
     "honesty": {
-      "demo_mode_label": "DEMO — deterministic local agent, no model key required",
-      "order_policy": "demo_simulation_only",
+      "agent_mode_label": "Built-in agent — deterministic, zero-key, no model key required",
+      "order_policy": "whatsapp_order_only",
+      "order_whatsapp": "https://wa.me/628139445956",
       "price_policy": "published_idr_prices",
-      "stock_policy": "in_stock_at_store"
+      "stock_policy": "labelled_per_item",
+      "condition_policy": "labelled_per_item"
     },
     "language": "en",
     "name": "Jakarta Society Shop",
@@ -73,9 +75,9 @@
     "catalog_browsing",
     "published_idr_prices",
     "in_store_stock",
-    "demo_order_simulation_with_consent",
+    "whatsapp_order_with_consent",
     "byok_openai_compatible",
-    "zero_key_deterministic_demo",
+    "zero_key_deterministic_agent",
     "cross_origin_peer_discovery_read_only"
   ]
 }

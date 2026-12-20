@@ -1,19 +1,19 @@
 # Jakarta Society Shop
 
-> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (seven illustration watches are used; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Orders on this site are DEMO simulations only; no payment is taken and no real order is placed. Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items; other product images are illustrations.
+> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (seven illustration watches are used; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Real orders are placed with the seller on WhatsApp (https://wa.me/628139445956); no payment is taken on this site, and payment and delivery are arranged between buyer and seller on WhatsApp. Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items; other product images are illustrations.
 
 ## Agent discovery
 
 - Agent manifest: https://cindyoswald17.github.io/jakarta-society-shop/agent-manifest.json
 - Agent network (shop_assistant -> catalog_agent / order_agent): https://cindyoswald17.github.io/jakarta-society-shop/jakarta_shop.network.json
 - Catalog: https://cindyoswald17.github.io/jakarta-society-shop/catalog.json
-- Actions (check_stock, get_price read; create_demo_order write with consent): https://cindyoswald17.github.io/jakarta-society-shop/actions.json
+- Actions (check_stock, get_price read; prepare_whatsapp_order write with consent): https://cindyoswald17.github.io/jakarta-society-shop/actions.json
 - Links index: https://cindyoswald17.github.io/jakarta-society-shop/links.json
 - Peer discovery (cross-origin, read-only; writes never exposed to peers): https://cindyoswald17.github.io/jakarta-society-shop/discovery.json and https://cindyoswald17.github.io/jakarta-society-shop/peer-discovery.html
 - Verify in 2 minutes (judge checklist with live zero-key checks): https://cindyoswald17.github.io/jakarta-society-shop/verify.html
-- Zero-key demo: the shop agent runs deterministically with no API key; BYOK is optional and the key stays in the visitor's browser localStorage.
+- Zero-key built-in agent: the shop agent runs deterministically with no API key; BYOK is optional and the key stays in the visitor's browser localStorage.
 
-## Catalog (brand new, in stock at the store)
+## Catalog (condition labelled per item; seven illustration watches are used)
 
 - RGB Keyboard (keyboard-rgb): Rp85.000 — Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.
 - Poljot Signal (watch-poljot-signal): Rp2.500.000 — Used Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
@@ -29,6 +29,6 @@
 ## Policies
 
 - Prices: published in IDR, quote exactly from catalog.json.
-- Stock: in stock at the store for every item.
-- Orders: demo simulations only, explicit user consent required before the write action.
+- Stock: labelled per item in catalog.json (Casio AW80 stock is confirmed with the seller).
+- Orders: real orders via WhatsApp to https://wa.me/628139445956 — each catalog item has an order_url prefilled with product name, Rupiah price, and condition. The agent write action requires explicit user consent and is never exposed to peers.
 - BYOK: visitor key stays in their browser localStorage, never shared with peers or logged.

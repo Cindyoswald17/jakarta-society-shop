@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify in 2 minutes — Jakarta Society Shop</title>
-<meta name="description" content="A 2-minute judge checklist for Jakarta Society Shop: demo, agentic files, catalog, consent, and zero-key deterministic mode — with live checks running on this page.">
+<meta name="description" content="A 2-minute judge checklist for Jakarta Society Shop: shop agent, agentic files, catalog, WhatsApp ordering with consent, and zero-key deterministic mode — with live checks running on this page.">
 <style>
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.55;color:#1c1a15;background:#faf7f0}
   h1{font-size:1.7rem;margin-bottom:.3rem} h2{font-size:1.15rem;margin-top:1.8rem}
@@ -19,13 +19,13 @@
 <body>
 <p><a href="index.html">← Jakarta Society Shop</a> · <a href="peer-discovery.html">Peer discovery</a></p>
 <h1>Verify in 2 minutes</h1>
-<p><span class="badge">DEMO — deterministic, zero-key</span></p>
+<p><span class="badge">Built-in agent — deterministic, zero-key</span></p>
 <p>Five short checks. The live panel at the bottom runs most of them for you,
 right now, in your browser — no API key, no account.</p>
 
-<h2>1. The demo (30 seconds)</h2>
+<h2>1. The shop agent (30 seconds)</h2>
 <p>Open <a href="index.html">the shop</a>. The agent panel is labelled
-<strong>DEMO — deterministic local agent, no API key</strong>. Click a suggested
+<strong>Built-in agent — deterministic, zero-key, no API key</strong>. Click a suggested
 question such as “Price of Casio AW80?” — the answer quotes the published
 Rupiah price from the catalog. BYOK is an optional panel below it; ignore it
 and everything still works.</p>
@@ -37,7 +37,7 @@ and everything still works.</p>
   <li><a href="agent-manifest.json"><code>agent-manifest.json</code></a> — networks, router, peer policy (read-only for peers, writes need local consent, BYOK keys never shared).</li>
   <li><a href="jakarta_shop.network.json"><code>jakarta_shop.network.json</code></a> — <code>shop_assistant → catalog_agent / order_agent</code>.</li>
   <li><a href="catalog.json"><code>catalog.json</code></a> — 10 items, IDR prices, in-store stock, photo/illustration labels.</li>
-  <li><a href="actions.json"><code>actions.json</code></a> — <code>check_stock</code>/<code>get_price</code> read; <code>create_demo_order</code> write, consent required.</li>
+  <li><a href="actions.json"><code>actions.json</code></a> — <code>check_stock</code>/<code>get_price</code> read; <code>prepare_whatsapp_order</code> write, consent required.</li>
   <li><a href="links.json"><code>links.json</code></a> and <a href="discovery.json"><code>discovery.json</code></a> — document index and cross-origin discovery.</li>
 </ul>
 
@@ -45,13 +45,14 @@ and everything still works.</p>
 <p>Catalog cards are static HTML (readable without JavaScript) and match
 <code>catalog.json</code> and the schema.org JSON-LD prices. Keyboard RGB, Guess,
 and Casio Marine Gear show <strong>real photos</strong>; the other seven images are
-labelled <strong>illustrations</strong>. Every item is brand new and in stock at the store.</p>
+labelled <strong>illustrations</strong>. Condition is labelled per item: the seven illustration watches are used (Casio AW80 has scratches and a replaced strap); Keyboard RGB, Guess, and Casio Marine Gear are brand new.</p>
 
 <h2>4. Consent before writes (20 seconds)</h2>
-<p>On the shop page, say “Demo order Seiko” or click a card's <em>Demo order</em>
-button. Nothing runs until you confirm in the consent dialog; cancelling creates
-nothing. Confirming produces a clearly labelled <strong>DEMO</strong> receipt — no payment,
-no real order, no reservation.</p>
+<p>On the shop page, say “Order Seiko” to the agent, or click a card's
+<em>Order via WhatsApp</em> button. The agent path asks for consent first; cancelling
+sends nothing. Confirming opens WhatsApp to the seller with the product name, Rupiah
+price, and condition prefilled — sending that message places a real order. No payment
+is taken on this site; payment and delivery are arranged on WhatsApp.</p>
 
 <h2>5. Zero-key mode (20 seconds)</h2>
 <p>Clear any BYOK key (or use a fresh browser profile) and ask the agent again:
@@ -63,7 +64,7 @@ runtime on this page.</p>
 <ul id="live-checks">
   <li class="wait">Running…</li>
 </ul>
-<div id="zero-key-demo"></div>
+<div id="zero-key-agent"></div>
 <p>Prefer the command line? Clone the repo and run the reusable validator:
 <code>python3 tools/validate_agentic_site.py .</code></p>
 
@@ -72,7 +73,7 @@ runtime on this page.</p>
 (function () {
   "use strict";
   var list = document.getElementById("live-checks");
-  var demoBox = document.getElementById("zero-key-demo");
+  var agentBox = document.getElementById("zero-key-agent");
   list.innerHTML = "";
   function row(ok, text) {
     var li = document.createElement("li");
@@ -100,12 +101,12 @@ runtime on this page.</p>
     var illus = items.filter(function (i) { return i.image_type === "illustration"; }).length;
     row(items.length === 10, "catalog has 10 items (" + photos + " real photos, " +
         illus + " labelled illustrations)");
-    row(items.every(function (i) { return i.condition === "new" && i.stock >= 1 && i.price > 0; }),
-        "every item is brand new, in stock, with a published IDR price");
+    row(items.every(function (i) { return (i.condition === "new" || i.condition === "used") && i.stock >= 1 && i.price > 0; }),
+        "every item has a per-item condition label, stock label, and published IDR price");
 
     var write = (actions.actions || []).filter(function (a) { return a.effect === "write"; });
     row(write.length === 1 && write[0].requires_consent === true,
-        "only write action is create_demo_order and it requires consent");
+        "only write action is prepare_whatsapp_order (WhatsApp order) and it requires consent");
     row((manifest.peer_policy.allow_peer_write_actions || []).length === 0 &&
         manifest.peer_policy.share_byok_keys === false,
         "peer policy is read-only; BYOK keys are never shared");
@@ -122,27 +123,27 @@ runtime on this page.</p>
     // Zero-key deterministic proof: same question twice, identical answer,
     // and a write proposal that cannot execute without consent.
     var q = "Price of Casio AW80?";
-    var a1 = runtime.respondDemo(q), a2 = runtime.respondDemo(q);
-    row(a1.mode === "demo_deterministic" && a1.text === a2.text,
-        "zero-key demo is deterministic (same question, same answer, no key)");
-    var order = runtime.respondDemo("Demo order Seiko");
+    var a1 = runtime.respondLocal(q), a2 = runtime.respondLocal(q);
+    row(a1.mode === "local_deterministic" && a1.text === a2.text,
+        "zero-key built-in agent is deterministic (same question, same answer, no key)");
+    var order = runtime.respondLocal("Order Seiko");
     var blocked = false;
     try {
-      runtime.executeAction("create_demo_order", { item_id: "watch-seiko", quantity: 1 });
+      runtime.executeAction("prepare_whatsapp_order", { item_id: "watch-seiko", quantity: 1 });
     } catch (e) { blocked = e.code === "CONSENT_REQUIRED"; }
     row(!!order.proposedAction && blocked,
-        "demo order is only proposed; executing it without consent is refused");
+        "WhatsApp order is only proposed; executing it without consent is refused");
 
-    demoBox.innerHTML = "<p><strong>Zero-key agent, asked live on this page:</strong></p>";
-    [q, "Is the Seiko in stock?", "Demo order Seiko"].forEach(function (question) {
-      var reply = runtime.respondDemo(question);
+    agentBox.innerHTML = "<p><strong>Zero-key agent, asked live on this page:</strong></p>";
+    [q, "Is the Seiko in stock?", "Order Seiko"].forEach(function (question) {
+      var reply = runtime.respondLocal(question);
       var p = document.createElement("p");
       p.innerHTML = "<em>You:</em> ";
       p.appendChild(document.createTextNode(question));
       var bq = document.createElement("blockquote");
-      bq.textContent = reply.agentPath.join(" → ") + " · DEMO: " + reply.text;
-      demoBox.appendChild(p);
-      demoBox.appendChild(bq);
+      bq.textContent = reply.agentPath.join(" → ") + " · Built-in: " + reply.text;
+      agentBox.appendChild(p);
+      agentBox.appendChild(bq);
     });
   }).catch(function (err) {
     row(false, "live checks could not run: " + err.message);

@@ -5,7 +5,7 @@
  * Responsibilities:
  *  - Parse and validate the Neuro SAN-style agent network, manifest,
  *    catalog, and site actions.
- *  - Run a deterministic demo agent locally with no API key. Demo mode is
+ *  - Run a deterministic built-in agent locally with no API key. Built-in mode is
  *    always labelled honestly; it never invents prices or stock.
  *  - Execute site actions with hard execution limits. Write actions
  *    require explicit user consent (the UI shows a confirmation modal).
@@ -27,7 +27,17 @@
   };
 
   var BYOK_STORAGE_KEY = "jakarta-society-shop.byok.v1";
-  var DEMO_ORDERS_STORAGE_KEY = "jakarta-society-shop.demo-orders.v1";
+  var WHATSAPP_ORDERS_STORAGE_KEY = "jakarta-society-shop.whatsapp-orders.v1";
+  var WHATSAPP_NUMBER = "628139445956";
+
+  function whatsappOrderUrl(item, quantity) {
+    var condition = item.id === "watch-casio-aw80" ? "bekas, lecet, strap diganti"
+      : (item.condition === "new" ? "baru" : "bekas");
+    var message = "Halo Jakarta Society Shop, saya mau order " + item.name +
+      " (" + condition + ") seharga " + item.price_label + " x" + quantity +
+      ". Masih tersedia?";
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  }
 
   /* ---------- secret hygiene ---------- */
 
@@ -170,7 +180,7 @@
         errors.push(path + ".price: required positive number (published IDR price)");
       }
       if (item.currency !== "IDR") errors.push(path + ".currency: must be \"IDR\"");
-      if (item.condition !== "new") errors.push(path + ".condition: must be \"new\" (brand new stock)");
+      if (item.condition !== "new" && item.condition !== "used") errors.push(path + ".condition: must be \"new\" or \"used\" (labelled per item)");
       if (item.availability !== "in_stock") errors.push(path + ".availability: must be \"in_stock\"");
     });
     return { ok: errors.length === 0, errors: errors, itemCount: catalog.items.length };
@@ -339,15 +349,15 @@
         price: item.price, price_label: item.price_label, known: item.price !== null,
         currency: item.currency || "IDR", condition: item.condition || null
       };
-    } else if (name === "create_demo_order") {
+    } else if (name === "prepare_whatsapp_order") {
       var quantity = Math.floor(Number(input.quantity || 1));
       if (!isFinite(quantity) || quantity < 1 || quantity > this.limits.maxQuantity) {
         throw new Error("quantity must be an integer between 1 and " + this.limits.maxQuantity + ".");
       }
       result = {
-        demo_order_id: "DEMO-" + Date.now().toString(36).toUpperCase() + "-" +
+        whatsapp_order_ref: "WA-" + Date.now().toString(36).toUpperCase() + "-" +
           Math.floor(Math.random() * 9000 + 1000),
-        status: "demo_simulated",
+        status: "ready_to_open_whatsapp",
         item_id: item.id,
         item_name: item.name,
         quantity: quantity,
@@ -360,10 +370,12 @@
           : item.price_label,
         stock_label: item.stock_label,
         payment_taken: false,
-        real_order_placed: false,
+        order_channel: "whatsapp",
+        whatsapp_url: whatsappOrderUrl(item, quantity),
+        condition: item.condition || null,
         created_at: new Date().toISOString()
       };
-      this._persistDemoOrder(result);
+      this._persistWhatsAppOrder(result);
     } else {
       throw new Error("Site action not implemented in runtime: " + name);
     }
@@ -371,22 +383,22 @@
     return result;
   };
 
-  AgenticRuntime.prototype._persistDemoOrder = function (order) {
+  AgenticRuntime.prototype._persistWhatsAppOrder = function (order) {
     if (!this.storage) return;
     try {
-      var existing = JSON.parse(this.storage.getItem(DEMO_ORDERS_STORAGE_KEY) || "[]");
+      var existing = JSON.parse(this.storage.getItem(WHATSAPP_ORDERS_STORAGE_KEY) || "[]");
       existing.push(order);
-      this.storage.setItem(DEMO_ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(-20)));
-    } catch (e) { /* storage is best-effort for demo receipts */ }
+      this.storage.setItem(WHATSAPP_ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(-20)));
+    } catch (e) { /* storage is best-effort for WhatsApp order links */ }
   };
 
   /*
-   * Deterministic demo agent. No key, no network. Routing mirrors the
+   * Deterministic built-in agent. No key, no network. Routing mirrors the
    * network file: shop_assistant -> catalog_agent / order_agent.
    * Returns { mode, agentPath, text, proposedAction } where a write
    * proposedAction still needs UI consent before executeAction runs.
    */
-  AgenticRuntime.prototype.respondDemo = function (message) {
+  AgenticRuntime.prototype.respondLocal = function (message) {
     this.beginTurn();
     var text = String(message || "").trim();
     if (text.length > this.limits.maxMessageChars) {
@@ -394,7 +406,7 @@
     }
     var lower = text.toLowerCase();
     this._spendStep("shop_assistant");
-    this.log("agent.turn", { mode: "demo_deterministic", chars: text.length });
+    this.log("agent.turn", { mode: "local_deterministic", chars: text.length });
 
     var item = this.findItem(lower);
     var wantsOrder = /\b(order|buy|beli|pesan|checkout|purchase)\b/.test(lower);
@@ -406,7 +418,7 @@
     var names = (this.catalog.items || []).map(function (i) { return i.name; }).join(", ");
     var wantsCheapest = /\b(cheapest|termurah|paling murah|lowest price)\b/.test(lower);
     var wantsPriciest = /\b(most expensive|priciest|termahal|paling mahal|highest price)\b/.test(lower);
-    var wantsHowItWorks = /\b(how (does|do) (this|it|the agent)|byok|bring your own key|consent|api key|demo mode|how it works|cara kerja)\b/.test(lower);
+    var wantsHowItWorks = /\b(how (does|do) (this|it|the agent)|byok|bring your own key|consent|api key|built-in mode|how it works|cara kerja)\b/.test(lower);
 
     if (wantsCheapest || wantsPriciest) {
       this._spendStep("catalog_agent");
@@ -414,17 +426,17 @@
       var pick = wantsCheapest ? sorted[0] : sorted[sorted.length - 1];
       return this._reply(["shop_assistant", "catalog_agent"],
         "The " + (wantsCheapest ? "cheapest" : "most expensive") + " item is " + pick.name +
-        " at " + pick.price_label + " (brand new, " + pick.stock_label.toLowerCase() + "). " +
+        " at " + pick.price_label + " (" + pick.condition + ", " + pick.stock_label.toLowerCase() + "). " +
         pick.description);
     }
 
     if (wantsHowItWorks) {
       return this._reply(["shop_assistant"],
         "How this agent site works: shop_assistant delegates catalog, price, and stock questions to " +
-        "catalog_agent, and demo-order requests to order_agent. Read actions are check_stock and get_price. " +
-        "The only write action, create_demo_order, is a local DEMO simulation and runs only after you " +
-        "explicitly consent in the confirmation dialog — no payment is taken and no real order is placed. " +
-        "Demo mode is deterministic and needs no key. Optionally, BYOK lets you use your own " +
+        "catalog_agent, and WhatsApp-order requests to order_agent. Read actions are check_stock and get_price. " +
+        "The only write action, prepare_whatsapp_order, prepares a real WhatsApp order link to the seller and runs only after you " +
+        "explicitly consent in the confirmation dialog. No payment is taken on this site; payment and delivery are arranged with the seller on WhatsApp. " +
+        "Built-in mode is deterministic and needs no key. Optionally, BYOK lets you use your own " +
         "OpenAI-compatible endpoint; your key stays in this browser's localStorage, is sent only to " +
         "your endpoint, and is never shared with peers or written to the log.");
     }
@@ -433,15 +445,16 @@
       this._spendStep("order_agent");
       if (!item) {
         return this._reply(["shop_assistant", "order_agent"],
-          "I can create a DEMO order simulation, but I need to know which item. " +
-          "Available items: " + names + ". Try: \"demo order Seiko\". " +
-          "No payment is taken and no real order is placed.");
+          "I can prepare a real WhatsApp order to the seller, but I need to know which item. " +
+          "Available items: " + names + ". Try: \"Order Seiko\". " +
+          "No payment is taken on this site; payment and delivery are arranged on WhatsApp.");
       }
       return this._reply(["shop_assistant", "order_agent"],
-        "Ready to create a DEMO order simulation for " + item.name + " (quantity 1). " +
-        "Price: " + item.price_label + ". Stock: " + item.stock_label + ". " +
-        "Please confirm in the consent dialog — no payment will be taken and no real order will be placed.",
-        { name: "create_demo_order", effect: "write", input: { item_id: item.id, quantity: 1 } });
+        "Ready to order " + item.name + " via WhatsApp (quantity 1). " +
+        "Price: " + item.price_label + ". Condition: " + item.condition + ". Stock: " + item.stock_label + ". " +
+        "Confirm in the dialog and WhatsApp will open with the order message prefilled to the seller. " +
+        "No payment is taken on this site; payment and delivery are arranged on WhatsApp.",
+        { name: "prepare_whatsapp_order", effect: "write", input: { item_id: item.id, quantity: 1 } });
     }
 
     if (wantsPrice || wantsStock) {
@@ -454,7 +467,7 @@
       var parts = [];
       if (wantsPrice) {
         var price = this.executeAction("get_price", { item_id: item.id });
-        parts.push(price.item_name + ": " + price.price_label + " (published price in Rupiah, brand new).");
+        parts.push(price.item_name + ": " + price.price_label + " (published price in Rupiah, condition: " + price.condition + ").");
       }
       if (wantsStock) {
         var stock = this.executeAction("check_stock", { item_id: item.id });
@@ -468,7 +481,7 @@
       return this._reply(["shop_assistant", "catalog_agent"],
         item.name + " — " + item.description +
         " Price: " + item.price_label + ". Stock: " + item.stock_label + ". " +
-        "Ask me to \"demo order " + item.name + "\" to see the simulated checkout.");
+        "Say \"Order " + item.name + "\" and I will prepare a WhatsApp order to the seller.");
     }
 
     if (wantsCatalog || greeting || !text) {
@@ -477,20 +490,20 @@
         (greeting ? "Hello, and welcome to Jakarta Society Shop. " : "") +
         "Here is the current catalog: " + names + ". " +
         "Prices are published in Rupiah and every item is in stock at the store. " +
-        "Ask about an item, its price, or its stock — or say \"demo order <item>\" for a simulated order.");
+        "Ask about an item, its price, or its stock — or say \"Order <item>\" to order via WhatsApp.");
     }
 
     return this._reply(["shop_assistant"],
-      "I am running in DEMO mode (deterministic, no model key), so I handle catalog, price, stock, " +
-      "and demo-order questions. Available items: " + names + ". " +
-      "Try: \"What watches do you have?\", \"Price of Casio AW80?\", or \"Demo order Seiko\".");
+      "I am running in built-in mode (deterministic, no model key), so I handle catalog, price, stock, " +
+      "and WhatsApp-order questions. Available items: " + names + ". " +
+      "Try: \"What watches do you have?\", \"Price of Casio AW80?\", or \"Order Seiko\".");
   };
 
   AgenticRuntime.prototype._reply = function (agentPath, text, proposedAction) {
     this.log("agent.reply", { agentPath: agentPath, proposedAction: proposedAction ? proposedAction.name : null });
     return {
-      mode: "demo_deterministic",
-      demo: true,
+      mode: "local_deterministic",
+      builtin: true,
       agentPath: agentPath,
       text: text,
       proposedAction: proposedAction || null
@@ -543,10 +556,10 @@
       catalog_url: "https://cindyoswald17.github.io/jakarta-society-shop/catalog.json",
       actions_url: "https://cindyoswald17.github.io/jakarta-society-shop/actions.json",
       currency: "IDR",
-      condition_policy: "brand_new",
+      condition_policy: "labelled_per_item",
       price_policy: "published_idr_prices",
       stock_policy: "in_stock_at_store",
-      order_policy: "demo_simulation_only"
+      order_policy: "whatsapp_order_only"
     });
   };
 
@@ -557,7 +570,7 @@
   AgenticRuntime.prototype.respondByok = function (message) {
     var self = this;
     var config = this.loadByokConfig();
-    if (!config) return Promise.reject(new Error("No BYOK configuration saved. Add one in the BYOK panel or use demo mode."));
+    if (!config) return Promise.reject(new Error("No BYOK configuration saved. Add one in the BYOK panel or use built-in mode."));
     if (!this.fetchImpl) return Promise.reject(new Error("fetch is not available in this environment."));
     this.beginTurn();
     this._spendStep("shop_assistant.byok");
@@ -566,8 +579,8 @@
     }).join("\n");
     var system = "You are shop_assistant for Jakarta Society Shop. Catalog:\n" + catalogSummary +
       "\nPrices are published in Rupiah in the catalog above: quote them exactly, never invent a different number. " +
-      "All items are in stock at the store. " +
-      "Orders on this site are DEMO simulations only. Be concise and honest about unknowns.";
+      "Condition is labelled per item in the catalog (the seven illustration watches are used; Casio AW80 has scratches and a replaced strap). " +
+      "Real orders go to the seller on WhatsApp at https://wa.me/628139445956; no payment is taken on this site. Be concise and honest about unknowns.";
     this.log("byok.request", { endpoint: config.endpoint, model: config.model, apiKey: "[redacted]" });
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, this.limits.actionTimeoutMs) : null;
@@ -595,7 +608,7 @@
         ? data.choices[0].message.content : "";
       if (!content) throw new Error("BYOK endpoint returned no message content.");
       self.log("byok.reply", { model: config.model, chars: content.length });
-      return { mode: "byok", demo: false, agentPath: ["shop_assistant"], text: content, proposedAction: null };
+      return { mode: "byok", builtin: false, agentPath: ["shop_assistant"], text: content, proposedAction: null };
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       self.log("byok.error", { message: redact(String(err && err.message || err)) });
@@ -613,6 +626,8 @@
     validateActions: validateActions,
     parseJsonDocument: parseJsonDocument,
     redact: redact,
+    whatsappOrderUrl: whatsappOrderUrl,
+    WHATSAPP_NUMBER: WHATSAPP_NUMBER,
     stripSecrets: stripSecrets
   };
 

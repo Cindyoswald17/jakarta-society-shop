@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakarta Society Shop — Agentic Shopfront (Demo)</title>
-<meta name="description" content="Static agentic shopfront for an RGB keyboard and a small watch collection. Published IDR prices, in stock at the store, demo orders only.">
+<title>Jakarta Society Shop — Agentic Shopfront</title>
+<meta name="description" content="Static agentic shopfront for an RGB keyboard and a small watch collection. Published IDR prices, condition labelled per item, real orders via WhatsApp.">
 <link rel="canonical" href="https://cindyoswald17.github.io/jakarta-society-shop/">
 <meta name="theme-color" content="#0e0f12">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jakarta Society Shop">
-<meta property="og:title" content="Jakarta Society Shop — Agentic Shopfront (Demo)">
-<meta property="og:description" content="RGB keyboard and watch collection with published Rupiah prices, in stock at the store. Talk to the shop agent; demo orders are simulations only.">
+<meta property="og:title" content="Jakarta Society Shop — Agentic Shopfront">
+<meta property="og:description" content="RGB keyboard and watch collection with published Rupiah prices and per-item condition labels. Talk to the shop agent; order for real via WhatsApp.">
 <meta property="og:url" content="https://cindyoswald17.github.io/jakarta-society-shop/">
 <meta property="og:image" content="https://cindyoswald17.github.io/jakarta-society-shop/images/keyboard-rgb-photo.svg">
 <meta property="og:locale" content="en_ID">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Jakarta Society Shop — Agentic Shopfront (Demo)">
-<meta name="twitter:description" content="Published IDR prices, in stock at the store, agent-readable catalog and actions. Demo orders only.">
+<meta name="twitter:title" content="Jakarta Society Shop — Agentic Shopfront">
+<meta name="twitter:description" content="Published IDR prices, per-item condition labels, agent-readable catalog and actions. Real orders via WhatsApp.">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">
 {
@@ -27,7 +27,7 @@
       "@type": "Store",
       "name": "Jakarta Society Shop",
       "url": "https://cindyoswald17.github.io/jakarta-society-shop/",
-      "description": "Agentic shopfront for an RGB keyboard and watch collection with published Rupiah prices, in stock at the store. Demo orders are simulations only.",
+      "description": "Agentic shopfront for an RGB keyboard and watch collection with published Rupiah prices and per-item condition labels. Real orders are placed with the seller on WhatsApp.",
       "currenciesAccepted": "IDR",
       "priceRange": "Rp85.000-Rp2.500.000"
     },
@@ -292,7 +292,7 @@
           "name": "How does the shop agent work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The shop_assistant front agent delegates catalog, price, and stock questions to catalog_agent and demo-order requests to order_agent. Read actions are check_stock and get_price. Demo mode is deterministic and needs no API key."
+            "text": "The shop_assistant front agent delegates catalog, price, and stock questions to catalog_agent and WhatsApp order requests to order_agent. Read actions are check_stock and get_price. The built-in agent is deterministic and needs no API key. Real orders go to the seller on WhatsApp."
           }
         },
         {
@@ -305,10 +305,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does a demo order place a real order?",
+          "name": "How do I place a real order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. create_demo_order is a local simulation that runs only after explicit consent in a confirmation dialog. No payment is taken, no real order is placed, and nothing is reserved."
+            "text": "Use any Order via WhatsApp button, or ask the shop agent to order an item and confirm in the dialog. WhatsApp opens with the product name, Rupiah price, and condition prefilled to the seller at wa.me/628139445956. No payment is taken on this site; payment and delivery are arranged between buyer and seller on WhatsApp."
           }
         },
         {
@@ -354,7 +354,7 @@
   .lede{color:var(--muted);max-width:44rem;margin:0}
   .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
   .badge{border:1px solid var(--line);border-radius:999px;padding:.28rem .8rem;font-size:.82rem;color:var(--gold-2);background:rgba(201,164,92,.07)}
-  .badge.demo{border-color:rgba(230,201,138,.6);color:#17130a;background:var(--gold-2);font-weight:700}
+  .badge.highlight{border-color:rgba(230,201,138,.6);color:#17130a;background:var(--gold-2);font-weight:700}
   nav.machine{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.9rem}
   nav.machine span{color:var(--muted)}
   main{padding:1.6rem 0 3rem}
@@ -384,6 +384,8 @@
     background:rgba(201,164,92,.1);color:var(--text);padding:.55rem 1rem}
   button:hover{background:rgba(201,164,92,.2)}
   button.primary{background:var(--gold);color:#17130a;font-weight:700;border-color:var(--gold)}
+  .order-btn{display:inline-block;text-align:center;text-decoration:none;font:inherit;cursor:pointer;border-radius:10px;border:1px solid #25d366;background:#128c4a;color:#fff;font-weight:700;padding:.6rem .9rem}
+  .order-btn:hover{background:#0f7a3f}
   button.primary:hover{background:var(--gold-2)}
   button:disabled{opacity:.55;cursor:not-allowed}
   .chat-log{display:flex;flex-direction:column;gap:.7rem;max-height:420px;overflow:auto;padding:.4rem .1rem;margin-bottom:.9rem}
@@ -433,10 +435,10 @@
       shop agent. Prices are published in Rupiah and every item is
       available in store — the agent answers from the catalog instead of inventing numbers.</p>
     <ul class="badges" aria-label="Shop policies">
-      <li class="badge demo">DEMO agent — zero-key, no API key required</li>
+      <li class="badge highlight">Built-in agent — zero-key, no API key required</li>
       <li class="badge">Published IDR prices</li>
       <li class="badge">In stock at the store</li>
-      <li class="badge">Orders are simulations only</li>
+      <li class="badge">Real orders via WhatsApp</li>
     </ul>
     <nav class="machine" aria-label="Machine-readable files">
       <span>For agents:</span>
@@ -469,7 +471,7 @@
           <p>Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Brand new</div>
           <div class="price-row"><span class="price">Rp85.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for RGB Keyboard">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20RGB%20Keyboard%20%28baru%29%20seharga%20Rp85.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order RGB Keyboard via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-poljot-signal">
           <figure class="product"><img src="images/watch-poljot-signal.svg" alt="Illustration of Poljot Signal (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -479,7 +481,7 @@
           <p>Used Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp2.500.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Poljot Signal">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Poljot%20Signal%20%28bekas%29%20seharga%20Rp2.500.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Poljot Signal via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-casio-aw80">
           <figure class="product"><img src="images/watch-casio-aw80.svg" alt="Illustration of Casio AW80 (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -489,7 +491,7 @@
           <p>Used Casio AW80 analog-digital watch combining analog hands with a digital display; typical AW80 variants include world time, telememo, alarms, and an illuminator light. Condition confirmed by the seller: used, with scratches and a replaced strap. Shop selling price Rp650.000; stock is confirmed with the seller.</p>
           <div class="cond">Used — scratches, replaced strap</div>
           <div class="price-row"><span class="price">Rp650.000</span><span class="stock">Stock to confirm with the seller</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Casio AW80">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Casio%20AW80%20%28bekas%2C%20lecet%2C%20strap%20diganti%29%20seharga%20Rp650.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Casio AW80 via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-swiss-army">
           <figure class="product"><img src="images/watch-swiss-army.svg" alt="Illustration of Swiss Army Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -499,7 +501,7 @@
           <p>Used Swiss Army style men&#x27;s watch with a sporty field-watch look suited to daily wear. Exact model, movement type, and case size are confirmed with the seller, as Swiss Army watches come in many variants. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp750.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Swiss Army Watch">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Swiss%20Army%20Watch%20%28bekas%29%20seharga%20Rp750.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Swiss Army Watch via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-alexandre-christie">
           <figure class="product"><img src="images/watch-alexandre-christie.svg" alt="Illustration of Alexandre Christie Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -509,7 +511,7 @@
           <p>Used Alexandre Christie men&#x27;s fashion watch, a popular Indonesian-market brand known for bold chronograph and dress-sport designs. Exact model reference and box contents are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp1.200.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Alexandre Christie Watch">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Alexandre%20Christie%20Watch%20%28bekas%29%20seharga%20Rp1.200.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Alexandre Christie Watch via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-emporio-armani">
           <figure class="product"><img src="images/watch-emporio-armani.svg" alt="Illustration of Emporio Armani Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -519,7 +521,7 @@
           <p>Used Emporio Armani fashion watch with a clean, dressy designer look for formal and smart-casual wear. Exact model reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp2.500.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Emporio Armani Watch">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Emporio%20Armani%20Watch%20%28bekas%29%20seharga%20Rp2.500.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Emporio Armani Watch via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-guess">
           <figure class="product"><img src="images/watch-guess-photo.svg" alt="Photo of the actual Guess Gc watch with blue dial and black rubber strap" loading="lazy" width="800" height="600"><figcaption>Real photo of the actual item.</figcaption></figure>
@@ -529,7 +531,7 @@
           <p>Brand new Guess fashion watch with a bold, modern designer style that works as an everyday statement piece. Exact model and case size are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Brand new</div>
           <div class="price-row"><span class="price">Rp1.500.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Guess Watch">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Guess%20Watch%20%28baru%29%20seharga%20Rp1.500.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Guess Watch via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-seiko">
           <figure class="product"><img src="images/watch-seiko.svg" alt="Illustration of Seiko Watch (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -539,7 +541,7 @@
           <p>Used Seiko watch from Japan&#x27;s best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp1.800.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Seiko Watch">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Seiko%20Watch%20%28bekas%29%20seharga%20Rp1.800.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Seiko Watch via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-casio-marine-gear">
           <figure class="product"><img src="images/watch-casio-marine-gear-photo.svg" alt="Photo of the actual Casio Marine Gear watch" loading="lazy" width="800" height="600"><figcaption>Real photo of the actual item.</figcaption></figure>
@@ -549,7 +551,7 @@
           <p>Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Brand new</div>
           <div class="price-row"><span class="price">Rp1.500.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Casio Marine Gear">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Casio%20Marine%20Gear%20%28baru%29%20seharga%20Rp1.500.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Casio Marine Gear via WhatsApp">Order via WhatsApp</a>
         </article>
         <article class="card" id="watch-metic-antik">
           <figure class="product"><img src="images/watch-metic-antik.svg" alt="Illustration of Metic Antik (Vintage Metic) (not a photo of the actual item)" loading="lazy" width="800" height="600"><figcaption>Illustration — not a photo of the actual item.</figcaption></figure>
@@ -559,7 +561,7 @@
           <p>Used vintage-style Metic automatic watch with old-school mechanical character for collectors who like classic pieces. Exact model details are confirmed with the seller. In stock at Jakarta Society Shop.</p>
           <div class="cond">Used</div>
           <div class="price-row"><span class="price">Rp750.000</span><span class="stock">In stock at the store</span></div>
-          <button type="button" aria-label="Create a demo order simulation for Metic Antik (Vintage Metic)">Demo order</button>
+          <a class="order-btn" href="https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Metic%20Antik%20%28Vintage%20Metic%29%20%28bekas%29%20seharga%20Rp750.000%20x1.%20Masih%20tersedia%3F" target="_blank" rel="noopener" aria-label="Order Metic Antik (Vintage Metic) via WhatsApp">Order via WhatsApp</a>
         </article>
       </div>
       <noscript>
@@ -583,7 +585,7 @@
     <div class="stack">
       <section class="panel" aria-labelledby="agent-heading">
         <h2 id="agent-heading">Shop agent</h2>
-        <p class="sub" id="agent-mode">Mode: <strong>DEMO</strong> — zero-key deterministic local agent
+        <p class="sub" id="agent-mode">Mode: <strong>Built-in</strong> — zero-key deterministic local agent
           (<code>shop_assistant → catalog_agent / order_agent</code>). Try it with no API key at all:
           answers are deterministic, computed locally from the catalog and declared actions,
           with no network calls. BYOK below is optional. New here? <a href="verify.html">Verify the shop in 2 minutes</a>.</p>
@@ -591,13 +593,13 @@
           <button type="button" class="chip" data-ask="What watches do you have?">What watches do you have?</button>
           <button type="button" class="chip" data-ask="Price of Casio AW80?">Price of Casio AW80?</button>
           <button type="button" class="chip" data-ask="Is the Seiko in stock?">Is the Seiko in stock?</button>
-          <button type="button" class="chip" data-ask="Demo order Poljot Signal">Demo order Poljot Signal</button>
+          <button type="button" class="chip" data-ask="Order Poljot Signal">Order Poljot Signal</button>
         </div>
         <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation with the shop agent"></div>
         <form class="chat" id="chat-form">
           <label class="sr-only" for="chat-input">Message the shop agent</label>
           <input type="text" id="chat-input" name="message" maxlength="2000" autocomplete="off"
-                 placeholder="Ask about an item, price, stock, or a demo order…">
+                 placeholder="Ask about an item, price, stock, or say: Order Seiko…">
           <button type="submit" class="primary">Send</button>
         </form>
         <p class="status" id="chat-status" role="status"></p>
@@ -605,7 +607,7 @@
 
       <section class="panel" aria-labelledby="byok-heading">
         <h2 id="byok-heading">Bring your own key (optional)</h2>
-        <p class="sub">Use your own OpenAI-compatible endpoint instead of demo mode.
+        <p class="sub">Use your own OpenAI-compatible endpoint instead of the built-in agent.
           Your key is stored <strong>only in this browser's localStorage</strong>, sent only to the
           endpoint you configure, never sent to peers, and never written to the runtime log.</p>
         <form id="byok-form">
@@ -618,7 +620,7 @@
           <div class="row">
             <button type="submit" class="primary">Save &amp; enable BYOK</button>
             <button type="button" id="byok-clear">Clear key</button>
-            <button type="button" id="byok-demo">Use demo mode</button>
+            <button type="button" id="byok-builtin">Use built-in agent</button>
           </div>
           <p class="status" id="byok-status" role="status"></p>
         </form>
@@ -637,10 +639,10 @@
       <details>
         <summary>How does the shop agent work?</summary>
         <p>The <code>shop_assistant</code> front agent delegates catalog, price, and stock
-          questions to <code>catalog_agent</code> and demo-order requests to
+          questions to <code>catalog_agent</code> and WhatsApp order requests to
           <code>order_agent</code>, exactly as declared in
           <a href="jakarta_shop.network.json">jakarta_shop.network.json</a>. Read actions are
-          <code>check_stock</code> and <code>get_price</code>. Demo mode is deterministic,
+          <code>check_stock</code> and <code>get_price</code>. The built-in agent is deterministic,
           runs locally, and needs no API key.</p>
       </details>
       <details>
@@ -651,37 +653,44 @@
           runtime log. Clear it any time from the BYOK panel.</p>
       </details>
       <details>
-        <summary>Why does a demo order ask for consent first?</summary>
-        <p><code>create_demo_order</code> is the site's only write action, so it runs only
-          after you explicitly confirm in the consent dialog. It is a local simulation:
-          no payment is taken, no real order is placed, and nothing is reserved.</p>
+        <summary>How does ordering via WhatsApp work?</summary>
+        <p>Every product has an <strong>Order via WhatsApp</strong> button that opens
+          WhatsApp to the seller with the product name, Rupiah price, and condition
+          prefilled. Asking the shop agent to order works the same way after you confirm
+          in the dialog (<code>prepare_whatsapp_order</code>). No payment is taken on
+          this site; payment and delivery are arranged between buyer and seller on
+          WhatsApp.</p>
       </details>
       <details>
         <summary>Are the prices, stock, and images real?</summary>
-        <p>Prices are published in Indonesian Rupiah and every item is brand new and in
-          stock at the store. Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items;
-          other product images are illustrations. Confirm the exact model and final deal with the seller before any real
-          purchase.</p>
+        <p>Prices are published in Indonesian Rupiah and condition is labelled per item:
+          the seven illustration watches are used (the Casio AW80 has scratches and a
+          replaced strap), while Keyboard RGB, Guess, and Casio Marine Gear are brand new
+          and show real photos of the actual items; the other product images are
+          illustrations. Confirm the exact model, stock, and final deal with the seller
+          on WhatsApp before paying.</p>
       </details>
     </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Jakarta Society Shop — a static agentic site. No payment is taken here and no real
-      order is placed; demo orders are local simulations. Confirm price and stock with the
-      seller before any real purchase. Source files: <a href="README.md">README</a> ·
+    <p>Jakarta Society Shop — a static agentic site. Real orders go to the seller on
+      <a href="https://wa.me/628139445956">WhatsApp</a>; no payment is taken on this site, and
+      payment and delivery are arranged between buyer and seller on WhatsApp. Confirm
+      price and stock with the seller before paying. Source files: <a href="README.md">README</a> ·
       <a href="LICENSE">MIT License</a> · <a href="sitemap.xml">Sitemap</a> · <a href="llms.txt">llms.txt</a> ·
-      <a href="peer-discovery.html">Peer discovery</a> · <a href="https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-demo.html">Live cross-origin peer demo</a> · <a href="verify.html">Verify in 2 minutes</a>.</p>
+      <a href="peer-discovery.html">Peer discovery</a> · <a href="https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-check.html">Live cross-origin peer check</a> · <a href="verify.html">Verify in 2 minutes</a>.</p>
   </div>
 </footer>
 
 <dialog id="consent-dialog" aria-labelledby="consent-heading" aria-describedby="consent-body">
-  <h2 id="consent-heading">Confirm demo order</h2>
-  <p id="consent-body">Create a DEMO order simulation? No payment will be taken and no real
-    order will be placed. Price and stock still need seller confirmation.</p>
+  <h2 id="consent-heading">Confirm WhatsApp order</h2>
+  <p id="consent-body">Open WhatsApp to order from the seller? The message is prefilled
+    with the product, price, and condition. No payment is taken on this site; payment
+    and delivery are arranged on WhatsApp.</p>
   <div class="row">
-    <button type="button" class="primary" id="consent-confirm">Yes, create demo order</button>
+    <button type="button" class="primary" id="consent-confirm">Yes, open WhatsApp</button>
     <button type="button" id="consent-cancel">Cancel</button>
   </div>
 </dialog>
@@ -769,14 +778,13 @@
       var cond = document.createElement("div");
       cond.className = "cond";
       cond.textContent = item.condition === "new" ? "Brand new" : item.condition;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = "Demo order";
-      btn.setAttribute("aria-label", "Create a demo order simulation for " + item.name);
-      btn.addEventListener("click", function () {
-        requestConsent({ name: "create_demo_order", effect: "write",
-          input: { item_id: item.id, quantity: 1 } }, item.name);
-      });
+      var btn = document.createElement("a");
+      btn.className = "order-btn";
+      btn.href = item.order_url;
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      btn.textContent = "Order via WhatsApp";
+      btn.setAttribute("aria-label", "Order " + item.name + " via WhatsApp");
       card.appendChild(mono); card.appendChild(cat); card.appendChild(h);
       card.appendChild(p); card.appendChild(cond); card.appendChild(row); card.appendChild(btn);
       catalogEl.appendChild(card);
@@ -787,9 +795,9 @@
   function requestConsent(action, itemName) {
     pendingAction = action;
     document.getElementById("consent-body").textContent =
-      "Create a DEMO order simulation for " + itemName + " (quantity " +
-      (action.input.quantity || 1) + ")? No payment will be taken and no real order " +
-      "will be placed. Price and stock still need seller confirmation.";
+      "Open WhatsApp to order " + itemName + " (quantity " +
+      (action.input.quantity || 1) + ") from the seller? The order message is prefilled. " +
+      "No payment is taken on this site; payment and delivery are arranged on WhatsApp.";
     if (typeof dialog.showModal === "function") dialog.showModal();
     else if (window.confirm(document.getElementById("consent-body").textContent)) confirmConsent();
   }
@@ -798,11 +806,13 @@
     if (!pendingAction || !runtime) return;
     try {
       var result = runtime.executeAction(pendingAction.name, pendingAction.input, { consent: true });
-      addMessage("agent", "order_agent · DEMO receipt",
-        "DEMO order " + result.demo_order_id + " simulated for " + result.quantity + " × " +
-        result.item_name + ". Status: " + result.status + ". Price: " + result.price_label +
-        ". Stock: " + result.stock_label + ". Payment taken: no. Real order placed: no.");
-      chatStatus.textContent = "Demo order simulated locally. Nothing was charged or reserved.";
+      addMessage("agent", "order_agent · WhatsApp order",
+        "Opening WhatsApp to order " + result.quantity + " × " + result.item_name +
+        " (" + result.condition + ") at " + result.price_label + ". Stock: " +
+        result.stock_label + ". Send the prefilled message to the seller to place the " +
+        "order; payment and delivery are arranged on WhatsApp. Order link: " + result.whatsapp_url);
+      chatStatus.textContent = "WhatsApp opened with your order message prefilled.";
+      window.open(result.whatsapp_url, "_blank", "noopener");
       chatStatus.className = "status ok";
     } catch (err) {
       chatStatus.textContent = err.message;
@@ -817,7 +827,7 @@
   });
   document.getElementById("consent-cancel").addEventListener("click", function () {
     pendingAction = null; dialog.close();
-    chatStatus.textContent = "Demo order cancelled — nothing was created.";
+    chatStatus.textContent = "WhatsApp order cancelled — nothing was sent.";
     chatStatus.className = "status";
   });
 
@@ -825,8 +835,8 @@
     useByok = byok;
     modeEl.innerHTML = byok
       ? "Mode: <strong>BYOK</strong> — your OpenAI-compatible endpoint, key from this browser only. " +
-        "Demo-order consent and honesty rules still apply to site actions."
-      : "Mode: <strong>DEMO</strong> — deterministic local agent " +
+        "WhatsApp order consent and honesty rules still apply to site actions."
+      : "Mode: <strong>Built-in</strong> — deterministic local agent " +
         "(<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls. " +
         "It answers prices and stock only from the catalog.";
   }
@@ -840,7 +850,7 @@
     addMessage("user", "You", message);
     chatStatus.textContent = "";
     var handle = function (reply) {
-      addMessage("agent", reply.agentPath.join(" → ") + (reply.demo ? " · DEMO" : " · BYOK"), reply.text);
+      addMessage("agent", reply.agentPath.join(" → ") + (reply.builtin ? " · Built-in" : " · BYOK"), reply.text);
       renderLog();
       if (reply.proposedAction && reply.proposedAction.effect === "write") {
         var item = runtime.findItem(reply.proposedAction.input.item_id);
@@ -849,12 +859,12 @@
     };
     if (useByok) {
       runtime.respondByok(message).then(handle).catch(function (err) {
-        chatStatus.textContent = "BYOK error: " + err.message + " (demo mode still works).";
+        chatStatus.textContent = "BYOK error: " + err.message + " (the built-in agent still works).";
         chatStatus.className = "status err";
         renderLog();
       });
     } else {
-      try { handle(runtime.respondDemo(message)); }
+      try { handle(runtime.respondLocal(message)); }
       catch (err) {
         chatStatus.textContent = err.message;
         chatStatus.className = "status err";
@@ -900,14 +910,14 @@
     if (!runtime) return;
     runtime.clearByokConfig();
     setMode(false);
-    byokStatus.textContent = "Key cleared from this browser. Demo mode active.";
+    byokStatus.textContent = "Key cleared from this browser. Built-in agent active.";
     byokStatus.className = "status ok";
     renderLog();
   });
 
-  document.getElementById("byok-demo").addEventListener("click", function () {
+  document.getElementById("byok-builtin").addEventListener("click", function () {
     setMode(false);
-    byokStatus.textContent = "Demo mode active. Any saved key stays in this browser until cleared.";
+    byokStatus.textContent = "Built-in agent active. Any saved key stays in this browser until cleared.";
     byokStatus.className = "status ok";
   });
 
@@ -936,14 +946,14 @@
       chatStatus.textContent = "Validation problems: " + problems.join("; ");
       chatStatus.className = "status err";
     }
-    addMessage("agent", "shop_assistant · DEMO",
-      "Hello, welcome to Jakarta Society Shop. I am running in DEMO mode (deterministic, no key). " +
-      "Ask me what is in the catalog, about a price, about stock, or say \"demo order <item>\" for a simulated order.");
+    addMessage("agent", "shop_assistant · Built-in",
+      "Hello, welcome to Jakarta Society Shop. I am the built-in agent (deterministic, no key). " +
+      "Ask me what is in the catalog, about a price, about stock, or say \"Order <item>\" to order via WhatsApp.");
     var saved = runtime.loadByokConfig();
     if (saved) {
       document.getElementById("byok-endpoint").value = saved.endpoint || "";
       document.getElementById("byok-model").value = saved.model || "";
-      byokStatus.textContent = "A BYOK key is saved in this browser. Demo mode is active until you enable BYOK.";
+      byokStatus.textContent = "A BYOK key is saved in this browser. The built-in agent is active until you enable BYOK.";
       byokStatus.className = "status";
     }
   }).catch(function (err) {
