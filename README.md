@@ -9,15 +9,15 @@ visitors and software agents.
 ## Honesty first
 
 Prices are **published in Indonesian Rupiah**. Condition is labelled per item;
-the Casio AW80 is used (scratches, replaced strap) and its final price and
-stock are confirmed with the seller:
+the seven illustration watches are used (the Casio AW80 has scratches and a
+replaced strap; its stock is confirmed with the seller):
 
 - Every item carries a numeric `price` in IDR and a `price_label` such as
   `Rp85.000` in `catalog.json`.
 - Items are labelled **in stock at the store**, except the Casio AW80 whose
   stock is to confirm with the seller.
 - Each watch and the keyboard carry a detailed description with per-item
-  condition notes (the Casio AW80 is used; see above).
+  condition notes (the seven illustration watches are used; see above).
 - Orders created here are **DEMO simulations only**. No payment is taken, no
   real order is placed, and nothing is reserved.
 - The built-in agent runs in a clearly labelled **deterministic demo mode**
