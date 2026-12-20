@@ -1,6 +1,6 @@
 # Jakarta Society Shop
 
-> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (seven illustration watches are used; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Real orders are placed with the seller on WhatsApp (https://wa.me/628139445956); no payment is taken on this site, and payment and delivery are arranged between buyer and seller on WhatsApp. Keyboard RGB, Guess, and Casio Marine Gear show real photos of the actual items; other product images are illustrations.
+> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (seven used watches; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Real orders are placed with the seller on WhatsApp (https://wa.me/628139445956); no payment is taken on this site, and payment and delivery are arranged between buyer and seller on WhatsApp. Nine products show real photos of the actual items; only the Seiko Watch shows a clearly labelled illustration.
 
 ## Agent discovery
 
@@ -13,7 +13,7 @@
 - Verify in 2 minutes (judge checklist with live zero-key checks): https://cindyoswald17.github.io/jakarta-society-shop/verify.html
 - Zero-key built-in agent: the shop agent runs deterministically with no API key; BYOK is optional and the key stays in the visitor's browser localStorage.
 
-## Catalog (condition labelled per item; seven illustration watches are used)
+## Catalog (condition labelled per item; seven used watches)
 
 - RGB Keyboard (keyboard-rgb): Rp85.000 — Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.
 - Poljot Signal (watch-poljot-signal): Rp2.500.000 — Used Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
