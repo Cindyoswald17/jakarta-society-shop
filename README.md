@@ -35,7 +35,7 @@ stock are confirmed with the seller:
 | `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `create_demo_order` (write, consent required). |
 | `links.json` | Machine-readable index of the site's documents. |
 | `discovery.json` | Cross-origin peer discovery document: endpoints, CORS note, read-only peer policy (write actions are never exposed to peers), and the zero-key demo note. Consistent with `agent-manifest.json` `peer_policy` and `jakarta_shop.network.json`. |
-| `peer-demo.html` | Live cross-origin peer demo, served from a CDN origin (https://cdn.statically.io/gh/Cindyoswald17/jakarta-society-shop/main/peer-demo.html): fetches `discovery.json` → manifest → catalog from the shop origin and renders live products/prices. Read-only, no key. |
+| `peer-demo.html` | Live cross-origin peer demo, served from a CDN origin (https://raw.githack.com/Cindyoswald17/jakarta-society-shop/main/peer-demo.html): fetches `discovery.json` → manifest → catalog from the shop origin and renders live products/prices. Read-only, no key. |
 | `peer-discovery.html` | Human/agent guide to discovering this shop from another origin: fetch `discovery.json` → manifest → catalog → actions; peers may invoke only read actions. |
 | `verify.html` | "Verify in 2 minutes" judge checklist (demo, agentic files, catalog, consent, zero-key mode) with live checks that run the real runtime in the browser. |
 | `tools/validate_agentic_site.py` | Reusable, dependency-free validator for this site's agentic documents (see below). |
