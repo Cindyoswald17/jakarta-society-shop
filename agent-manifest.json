@@ -38,7 +38,11 @@
       "manifest": "agent-manifest.json",
       "sitemap": "sitemap.xml",
       "robots": "robots.txt",
-      "llms": "llms.txt"
+      "llms": "llms.txt",
+      "discovery": "discovery.json",
+      "peer_discovery_page": "peer-discovery.html",
+      "verify_page": "verify.html",
+      "validator": "tools/validate_agentic_site.py"
     },
     "entrypoint": "index.html",
     "limits": {
@@ -70,6 +74,8 @@
     "published_idr_prices",
     "in_store_stock",
     "demo_order_simulation_with_consent",
-    "byok_openai_compatible"
+    "byok_openai_compatible",
+    "zero_key_deterministic_demo",
+    "cross_origin_peer_discovery_read_only"
   ]
 }

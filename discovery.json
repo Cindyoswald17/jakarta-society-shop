@@ -1,0 +1,62 @@
+{
+  "absolute_endpoints": {
+    "actions": "https://cindyoswald17.github.io/jakarta-society-shop/actions.json",
+    "catalog": "https://cindyoswald17.github.io/jakarta-society-shop/catalog.json",
+    "discovery": "https://cindyoswald17.github.io/jakarta-society-shop/discovery.json",
+    "links": "https://cindyoswald17.github.io/jakarta-society-shop/links.json",
+    "manifest": "https://cindyoswald17.github.io/jakarta-society-shop/agent-manifest.json",
+    "network": "https://cindyoswald17.github.io/jakarta-society-shop/jakarta_shop.network.json"
+  },
+  "canonical_url": "https://cindyoswald17.github.io/jakarta-society-shop/",
+  "cors": {
+    "credentials_required": false,
+    "note": "Static hosting (GitHub Pages) serves these public documents with Access-Control-Allow-Origin: *, so a browser agent on another origin can fetch them directly. No credentials, cookies, or API keys are needed or accepted for read access."
+  },
+  "description": "Cross-origin peer discovery document. An agent on another origin starts here (or at agent-manifest.json), then follows the relative endpoints below against the canonical URL. Peers get read-only access: the public catalog, published IDR prices, in-store stock, and the read actions. Write actions are never exposed to peers.",
+  "endpoints": {
+    "actions": "actions.json",
+    "catalog": "catalog.json",
+    "discovery_page": "peer-discovery.html",
+    "links": "links.json",
+    "llms": "llms.txt",
+    "manifest": "agent-manifest.json",
+    "network": "jakarta_shop.network.json",
+    "robots": "robots.txt",
+    "runtime": "runtime/agentic-runtime.js",
+    "sitemap": "sitemap.xml",
+    "verify_page": "verify.html"
+  },
+  "how_to_discover": [
+    "1. GET discovery.json (this file) or agent-manifest.json from the canonical URL.",
+    "2. Read router.discovery in agent-manifest.json for the manifest, network, catalog, actions, and links documents.",
+    "3. GET catalog.json for items, published Rupiah prices, condition labels, and in-store stock labels.",
+    "4. GET actions.json for declared action effects; invoke only effect=read actions as a peer.",
+    "5. GET jakarta_shop.network.json for the agent network (shop_assistant -> catalog_agent / order_agent) and each tool's JSON Schema inputs."
+  ],
+  "peer_policy": {
+    "access": "read_only",
+    "read_actions": [
+      "check_stock",
+      "get_price"
+    ],
+    "share_byok_keys": false,
+    "share_catalog": true,
+    "share_prices": "published_idr_prices",
+    "share_stock": "in_stock_at_store",
+    "share_user_messages_with_peers": false,
+    "write_actions": [],
+    "write_note": "create_demo_order is a local DEMO simulation. It is not exposed to peers: it runs only in the local user's browser after explicit consent in a confirmation dialog. No payment is taken and no real order is placed."
+  },
+  "schema_version": "1.0.0",
+  "site": "Jakarta Society Shop",
+  "validator": {
+    "note": "Dependency-free Python 3 validator for this site's agentic documents; reusable on any site with the same layout.",
+    "tool": "tools/validate_agentic_site.py",
+    "usage": "python3 tools/validate_agentic_site.py ."
+  },
+  "zero_key_demo": {
+    "label": "DEMO — deterministic local agent, no model key required",
+    "mode": "demo_deterministic",
+    "note": "The shop agent on index.html runs with no API key at all: deterministic routing over catalog.json and actions.json. BYOK (bring your own key) is an optional upgrade; the key stays in the visitor's browser localStorage and is never sent to peers."
+  }
+}

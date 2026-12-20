@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer discovery — Jakarta Society Shop</title>
+<meta name="description" content="How an agent on another origin discovers Jakarta Society Shop's manifest, catalog, and actions. Peer access is read-only; write actions are not exposed to peers.">
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.55;color:#1c1a15;background:#faf7f0}
+  h1{font-size:1.7rem;margin-bottom:.3rem} h2{font-size:1.15rem;margin-top:1.8rem}
+  code{background:#efe8d8;padding:.1em .35em;border-radius:.3em;font-size:.92em;word-break:break-all}
+  pre{background:#211d14;color:#f3ecd9;padding:1rem;border-radius:.6rem;overflow-x:auto;font-size:.85rem}
+  pre code{background:none;color:inherit;padding:0}
+  table{border-collapse:collapse;width:100%} th,td{border:1px solid #d8cfb8;padding:.45rem .6rem;text-align:left;vertical-align:top}
+  .badge{display:inline-block;border:1px solid #b39b57;background:#f3e3b3;border-radius:1rem;padding:.1rem .7rem;font-weight:700;font-size:.85rem}
+  a{color:#7a5b12}
+</style>
+</head>
+<body>
+<p><a href="index.html">← Jakarta Society Shop</a> · <a href="verify.html">Verify in 2 minutes</a></p>
+<h1>Peer discovery</h1>
+<p><span class="badge">Peer access: read-only</span></p>
+<p>An agent running on <strong>another origin</strong> can discover this shop without any
+account, cookie, or API key. Start from the machine-readable
+<a href="discovery.json"><code>discovery.json</code></a> (or directly from
+<a href="agent-manifest.json"><code>agent-manifest.json</code></a>) and follow the
+endpoints it declares. The static host serves these public documents with
+<code>Access-Control-Allow-Origin: *</code>, so a browser agent on any origin can
+fetch them cross-origin.</p>
+
+<h2>Discovery steps</h2>
+<ol>
+  <li><code>GET https://cindyoswald17.github.io/jakarta-society-shop/discovery.json</code>
+      — endpoints, peer policy, and the zero-key demo note.</li>
+  <li><code>GET …/agent-manifest.json</code> — <code>router.discovery</code> names the
+      manifest, network, catalog, actions, and links documents;
+      <code>peer_policy</code> is the authoritative peer contract.</li>
+  <li><code>GET …/catalog.json</code> — 10 items with published Rupiah
+      prices, in-store stock labels, and photo/illustration labelling.</li>
+  <li><code>GET …/actions.json</code> — declared action effects. As a peer, invoke
+      only <code>effect: "read"</code> actions.</li>
+  <li><code>GET …/jakarta_shop.network.json</code> — the agent network
+      (<code>shop_assistant → catalog_agent / order_agent</code>) with JSON Schema
+      inputs per tool. It is consistent with the manifest: the manifest's
+      <code>networks[0].hocon</code> points at this file and its
+      <code>front_man</code> is <code>shop_assistant</code>.</li>
+</ol>
+
+<pre><code>// From any origin, no key required:
+const base = "https://cindyoswald17.github.io/jakarta-society-shop/";
+const discovery = await (await fetch(base + "discovery.json")).json();
+const manifest  = await (await fetch(base + discovery.endpoints.manifest)).json();
+const catalog   = await (await fetch(base + discovery.endpoints.catalog)).json();
+const actions   = await (await fetch(base + discovery.endpoints.actions)).json();
+// Peer-safe actions: actions.actions.filter(a =&gt; a.effect === "read")</code></pre>
+
+<h2>What a peer may and may not do</h2>
+<table>
+  <tr><th>Capability</th><th>Peer access</th></tr>
+  <tr><td>Read manifest, network, catalog, actions, links</td><td>Yes — public documents</td></tr>
+  <tr><td><code>check_stock</code>, <code>get_price</code> (read actions)</td>
+      <td>Yes — answers come from <code>catalog.json</code> exactly</td></tr>
+  <tr><td><code>create_demo_order</code> (write action)</td>
+      <td><strong>No — never exposed to peers.</strong> It is a local DEMO simulation that
+      runs only in the local user's browser after explicit consent in a confirmation
+      dialog. No payment is taken and no real order is placed.</td></tr>
+  <tr><td>Visitor BYOK keys / user messages</td>
+      <td>Never shared. A BYOK key stays in the visitor's browser
+      <code>localStorage</code> and is sent only to the endpoint the visitor configured.</td></tr>
+</table>
+
+<h2>Live cross-origin peer demo</h2>
+<p>See it working from a genuinely different origin:
+<a href="https://cdn.statically.io/gh/Cindyoswald17/jakarta-society-shop/main/peer-demo.html">the peer demo page</a> is served from a CDN origin, fetches
+this shop's <code>discovery.json</code>, manifest, and catalog cross-origin,
+and renders the live products and prices it discovers. It holds no copy of
+the catalog.</p>
+
+<h2>Zero-key demo</h2>
+<p>Judges and peer agents can also just open <a href="index.html">the shop</a>:
+the built-in agent runs in a clearly labelled <strong>deterministic demo mode with
+no API key at all</strong>, answering from the catalog and declared actions.
+BYOK (bring your own key) is an optional upgrade, never a requirement.</p>
+
+<p>Validate all of the above locally with the reusable validator:
+<code>python3 tools/validate_agentic_site.py .</code> — see the
+<a href="README.md">README</a> and the <a href="verify.html">2-minute verification page</a>.</p>
+</body>
+</html>

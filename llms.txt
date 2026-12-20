@@ -9,6 +9,9 @@
 - Catalog: https://cindyoswald17.github.io/jakarta-society-shop/catalog.json
 - Actions (check_stock, get_price read; create_demo_order write with consent): https://cindyoswald17.github.io/jakarta-society-shop/actions.json
 - Links index: https://cindyoswald17.github.io/jakarta-society-shop/links.json
+- Peer discovery (cross-origin, read-only; writes never exposed to peers): https://cindyoswald17.github.io/jakarta-society-shop/discovery.json and https://cindyoswald17.github.io/jakarta-society-shop/peer-discovery.html
+- Verify in 2 minutes (judge checklist with live zero-key checks): https://cindyoswald17.github.io/jakarta-society-shop/verify.html
+- Zero-key demo: the shop agent runs deterministically with no API key; BYOK is optional and the key stays in the visitor's browser localStorage.
 
 ## Catalog (brand new, in stock at the store)
 

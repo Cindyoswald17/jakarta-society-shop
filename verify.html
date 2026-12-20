@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify in 2 minutes — Jakarta Society Shop</title>
+<meta name="description" content="A 2-minute judge checklist for Jakarta Society Shop: demo, agentic files, catalog, consent, and zero-key deterministic mode — with live checks running on this page.">
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.55;color:#1c1a15;background:#faf7f0}
+  h1{font-size:1.7rem;margin-bottom:.3rem} h2{font-size:1.15rem;margin-top:1.8rem}
+  code{background:#efe8d8;padding:.1em .35em;border-radius:.3em;font-size:.92em;word-break:break-all}
+  .badge{display:inline-block;border:1px solid #b39b57;background:#f3e3b3;border-radius:1rem;padding:.1rem .7rem;font-weight:700;font-size:.85rem}
+  a{color:#7a5b12}
+  #live-checks li{margin:.35rem 0}
+  .ok{color:#1d6b2e;font-weight:700}.err{color:#a11;font-weight:700}.wait{color:#777}
+  blockquote{border-left:3px solid #b39b57;margin:.5rem 0 .5rem 1rem;padding:.2rem .8rem;background:#fffdf6}
+</style>
+</head>
+<body>
+<p><a href="index.html">← Jakarta Society Shop</a> · <a href="peer-discovery.html">Peer discovery</a></p>
+<h1>Verify in 2 minutes</h1>
+<p><span class="badge">DEMO — deterministic, zero-key</span></p>
+<p>Five short checks. The live panel at the bottom runs most of them for you,
+right now, in your browser — no API key, no account.</p>
+
+<h2>1. The demo (30 seconds)</h2>
+<p>Open <a href="index.html">the shop</a>. The agent panel is labelled
+<strong>DEMO — deterministic local agent, no API key</strong>. Click a suggested
+question such as “Price of Casio AW80?” — the answer quotes the published
+Rupiah price from the catalog. BYOK is an optional panel below it; ignore it
+and everything still works.</p>
+
+<h2>2. The agentic files (30 seconds)</h2>
+<p>Open each document — all are plain JSON, served cross-origin for peer agents
+(see <a href="peer-discovery.html">peer discovery</a>):</p>
+<ul>
+  <li><a href="agent-manifest.json"><code>agent-manifest.json</code></a> — networks, router, peer policy (read-only for peers, writes need local consent, BYOK keys never shared).</li>
+  <li><a href="jakarta_shop.network.json"><code>jakarta_shop.network.json</code></a> — <code>shop_assistant → catalog_agent / order_agent</code>.</li>
+  <li><a href="catalog.json"><code>catalog.json</code></a> — 10 items, IDR prices, in-store stock, photo/illustration labels.</li>
+  <li><a href="actions.json"><code>actions.json</code></a> — <code>check_stock</code>/<code>get_price</code> read; <code>create_demo_order</code> write, consent required.</li>
+  <li><a href="links.json"><code>links.json</code></a> and <a href="discovery.json"><code>discovery.json</code></a> — document index and cross-origin discovery.</li>
+</ul>
+
+<h2>3. The catalog (20 seconds)</h2>
+<p>Catalog cards are static HTML (readable without JavaScript) and match
+<code>catalog.json</code> and the schema.org JSON-LD prices. Keyboard RGB, Guess,
+and Casio Marine Gear show <strong>real photos</strong>; the other seven images are
+labelled <strong>illustrations</strong>. Every item is brand new and in stock at the store.</p>
+
+<h2>4. Consent before writes (20 seconds)</h2>
+<p>On the shop page, say “Demo order Seiko” or click a card's <em>Demo order</em>
+button. Nothing runs until you confirm in the consent dialog; cancelling creates
+nothing. Confirming produces a clearly labelled <strong>DEMO</strong> receipt — no payment,
+no real order, no reservation.</p>
+
+<h2>5. Zero-key mode (20 seconds)</h2>
+<p>Clear any BYOK key (or use a fresh browser profile) and ask the agent again:
+answers are deterministic — same question, same catalog-grounded answer, no
+network call to any model. The live checks below prove it by running the real
+runtime on this page.</p>
+
+<h2>Live checks on this page</h2>
+<ul id="live-checks">
+  <li class="wait">Running…</li>
+</ul>
+<div id="zero-key-demo"></div>
+<p>Prefer the command line? Clone the repo and run the reusable validator:
+<code>python3 tools/validate_agentic_site.py .</code></p>
+
+<script src="runtime/agentic-runtime.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("live-checks");
+  var demoBox = document.getElementById("zero-key-demo");
+  list.innerHTML = "";
+  function row(ok, text) {
+    var li = document.createElement("li");
+    li.innerHTML = "<span class=\"" + (ok ? "ok" : "err") + "\">" +
+      (ok ? "PASS" : "FAIL") + "</span> ";
+    li.appendChild(document.createTextNode(text));
+    list.appendChild(li);
+    return ok;
+  }
+  function fetchJson(path) {
+    return fetch(path).then(function (r) {
+      if (!r.ok) throw new Error(path + " HTTP " + r.status);
+      return r.json();
+    });
+  }
+  var files = ["agent-manifest.json", "jakarta_shop.network.json",
+               "catalog.json", "actions.json", "links.json", "discovery.json"];
+  Promise.all(files.map(fetchJson)).then(function (docs) {
+    var manifest = docs[0], network = docs[1], catalog = docs[2],
+        actions = docs[3], discovery = docs[5];
+    files.forEach(function (f) { row(true, f + " loads and parses as JSON"); });
+
+    var items = catalog.items || [];
+    var photos = items.filter(function (i) { return i.image_type === "photo"; }).length;
+    var illus = items.filter(function (i) { return i.image_type === "illustration"; }).length;
+    row(items.length === 10, "catalog has 10 items (" + photos + " real photos, " +
+        illus + " labelled illustrations)");
+    row(items.every(function (i) { return i.condition === "new" && i.stock >= 1 && i.price > 0; }),
+        "every item is brand new, in stock, with a published IDR price");
+
+    var write = (actions.actions || []).filter(function (a) { return a.effect === "write"; });
+    row(write.length === 1 && write[0].requires_consent === true,
+        "only write action is create_demo_order and it requires consent");
+    row((manifest.peer_policy.allow_peer_write_actions || []).length === 0 &&
+        manifest.peer_policy.share_byok_keys === false,
+        "peer policy is read-only; BYOK keys are never shared");
+    row((discovery.peer_policy.write_actions || []).length === 0,
+        "discovery.json exposes no write actions to peers");
+
+    var runtime = new window.AgenticRuntime.AgenticRuntime({
+      manifest: manifest, network: network, catalog: catalog, actions: actions
+    });
+    var v = runtime.validation;
+    row(v.network.ok && v.manifest.ok && v.catalog.ok && v.actions.ok,
+        "runtime validates network, manifest, catalog, and actions");
+
+    // Zero-key deterministic proof: same question twice, identical answer,
+    // and a write proposal that cannot execute without consent.
+    var q = "Price of Casio AW80?";
+    var a1 = runtime.respondDemo(q), a2 = runtime.respondDemo(q);
+    row(a1.mode === "demo_deterministic" && a1.text === a2.text,
+        "zero-key demo is deterministic (same question, same answer, no key)");
+    var order = runtime.respondDemo("Demo order Seiko");
+    var blocked = false;
+    try {
+      runtime.executeAction("create_demo_order", { item_id: "watch-seiko", quantity: 1 });
+    } catch (e) { blocked = e.code === "CONSENT_REQUIRED"; }
+    row(!!order.proposedAction && blocked,
+        "demo order is only proposed; executing it without consent is refused");
+
+    demoBox.innerHTML = "<p><strong>Zero-key agent, asked live on this page:</strong></p>";
+    [q, "Is the Seiko in stock?", "Demo order Seiko"].forEach(function (question) {
+      var reply = runtime.respondDemo(question);
+      var p = document.createElement("p");
+      p.innerHTML = "<em>You:</em> ";
+      p.appendChild(document.createTextNode(question));
+      var bq = document.createElement("blockquote");
+      bq.textContent = reply.agentPath.join(" → ") + " · DEMO: " + reply.text;
+      demoBox.appendChild(p);
+      demoBox.appendChild(bq);
+    });
+  }).catch(function (err) {
+    row(false, "live checks could not run: " + err.message);
+  });
+})();
+</script>
+</body>
+</html>

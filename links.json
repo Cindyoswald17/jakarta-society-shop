@@ -65,6 +65,30 @@
       "rel": "llms",
       "title": "LLM/agent site summary",
       "type": "text/plain"
+    },
+    {
+      "href": "discovery.json",
+      "rel": "discovery",
+      "title": "Cross-origin peer discovery document",
+      "type": "application/json"
+    },
+    {
+      "href": "peer-discovery.html",
+      "rel": "peer-discovery",
+      "title": "Peer discovery guide (read-only)",
+      "type": "text/html"
+    },
+    {
+      "href": "verify.html",
+      "rel": "verify",
+      "title": "Verify in 2 minutes (judge checklist with live checks)",
+      "type": "text/html"
+    },
+    {
+      "href": "tools/validate_agentic_site.py",
+      "rel": "validator",
+      "title": "Reusable agentic-site manifest validator",
+      "type": "text/x-python"
     }
   ],
   "schema_version": "1.0.0",

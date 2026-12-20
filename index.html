@@ -433,7 +433,7 @@
       shop agent. Prices are published in Rupiah and every item is
       available in store — the agent answers from the catalog instead of inventing numbers.</p>
     <ul class="badges" aria-label="Shop policies">
-      <li class="badge demo">DEMO agent — no key required</li>
+      <li class="badge demo">DEMO agent — zero-key, no API key required</li>
       <li class="badge">Published IDR prices</li>
       <li class="badge">In stock at the store</li>
       <li class="badge">Orders are simulations only</li>
@@ -445,6 +445,9 @@
       <a href="catalog.json">catalog.json</a>
       <a href="actions.json">actions.json</a>
       <a href="links.json">links.json</a>
+      <a href="discovery.json">discovery.json</a>
+      <a href="peer-discovery.html">Peer discovery</a>
+      <a href="verify.html">Verify in 2 minutes</a>
     </nav>
   </div>
 </header>
@@ -580,9 +583,10 @@
     <div class="stack">
       <section class="panel" aria-labelledby="agent-heading">
         <h2 id="agent-heading">Shop agent</h2>
-        <p class="sub" id="agent-mode">Mode: <strong>DEMO</strong> — deterministic local agent
-          (<code>shop_assistant → catalog_agent / order_agent</code>), no API key, no network calls.
-          It answers prices and stock only from the catalog.</p>
+        <p class="sub" id="agent-mode">Mode: <strong>DEMO</strong> — zero-key deterministic local agent
+          (<code>shop_assistant → catalog_agent / order_agent</code>). Try it with no API key at all:
+          answers are deterministic, computed locally from the catalog and declared actions,
+          with no network calls. BYOK below is optional. New here? <a href="verify.html">Verify the shop in 2 minutes</a>.</p>
         <div class="chips" role="group" aria-label="Suggested questions">
           <button type="button" class="chip" data-ask="What watches do you have?">What watches do you have?</button>
           <button type="button" class="chip" data-ask="Price of Casio AW80?">Price of Casio AW80?</button>
@@ -667,7 +671,8 @@
     <p>Jakarta Society Shop — a static agentic site. No payment is taken here and no real
       order is placed; demo orders are local simulations. Confirm price and stock with the
       seller before any real purchase. Source files: <a href="README.md">README</a> ·
-      <a href="LICENSE">MIT License</a> · <a href="sitemap.xml">Sitemap</a> · <a href="llms.txt">llms.txt</a>.</p>
+      <a href="LICENSE">MIT License</a> · <a href="sitemap.xml">Sitemap</a> · <a href="llms.txt">llms.txt</a> ·
+      <a href="peer-discovery.html">Peer discovery</a> · <a href="https://cdn.statically.io/gh/Cindyoswald17/jakarta-society-shop/main/peer-demo.html">Live cross-origin peer demo</a> · <a href="verify.html">Verify in 2 minutes</a>.</p>
   </div>
 </footer>
 

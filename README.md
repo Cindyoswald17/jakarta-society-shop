@@ -31,6 +31,11 @@ every item is the seller's own stock, available in store:
 | `catalog.json` | Structured catalog (10 items) with honest `price_label` / `stock_label` fields and an `image` per item (SVG in `images/`): three items show real photos of the actual item provided by the seller (Keyboard RGB K61, Guess, and Casio Marine Gear, `image_type: "photo"`), and the other seven show clearly labelled illustrations (`image_type: "illustration"` — not a photo of the actual item). |
 | `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `create_demo_order` (write, consent required). |
 | `links.json` | Machine-readable index of the site's documents. |
+| `discovery.json` | Cross-origin peer discovery document: endpoints, CORS note, read-only peer policy (write actions are never exposed to peers), and the zero-key demo note. Consistent with `agent-manifest.json` `peer_policy` and `jakarta_shop.network.json`. |
+| `peer-demo.html` | Live cross-origin peer demo, served from a CDN origin (https://cdn.statically.io/gh/Cindyoswald17/jakarta-society-shop/main/peer-demo.html): fetches `discovery.json` → manifest → catalog from the shop origin and renders live products/prices. Read-only, no key. |
+| `peer-discovery.html` | Human/agent guide to discovering this shop from another origin: fetch `discovery.json` → manifest → catalog → actions; peers may invoke only read actions. |
+| `verify.html` | "Verify in 2 minutes" judge checklist (demo, agentic files, catalog, consent, zero-key mode) with live checks that run the real runtime in the browser. |
+| `tools/validate_agentic_site.py` | Reusable, dependency-free validator for this site's agentic documents (see below). |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler and agent discovery: sitemap with catalog anchors, robots policy, and a plain-text site summary for LLM/agent readers. |
 | `runtime/agentic-runtime.js` | Original client-side runtime (see below). |
 | `LICENSE` | MIT License. |
@@ -58,9 +63,11 @@ are validated the same way, and any problem is surfaced in the UI and log.
 `runtime/agentic-runtime.js` is original code written for this site. It
 provides:
 
-- **Deterministic demo agent** — keyword/intent routing that mirrors the
-  declared network (`shop_assistant → catalog_agent / order_agent`), works
-  with no key, and always labels itself DEMO.
+- **Zero-key deterministic demo agent** — keyword/intent routing that mirrors
+  the declared network (`shop_assistant → catalog_agent / order_agent`).
+  Judges can try the shop agent with **no API key at all**: answers are
+  deterministic, computed locally from `catalog.json` and `actions.json`,
+  and always labelled DEMO. BYOK remains an optional upgrade.
 - **Consent before writes** — `create_demo_order` is a write action. The
   runtime throws `ConsentRequiredError` unless consent is explicit, and the
   UI obtains that consent through a confirmation modal before executing.
@@ -95,7 +102,51 @@ not work because the page fetches its JSON documents.
 
 ## Verify it
 
-- Validate every JSON document parses (for example with `python3 -m json.tool`).
+Fastest path for judges: open
+[verify.html](https://cindyoswald17.github.io/jakarta-society-shop/verify.html)
+— a 2-minute checklist whose live panel fetches the agentic files, runs the
+real runtime, proves the zero-key demo is deterministic, and shows that
+`create_demo_order` refuses to execute without consent.
+
+### Manifest validator (reusable)
+
+`tools/validate_agentic_site.py` is a dependency-free Python 3 tool that
+checks any site with this layout — reuse it on your own agentic site:
+
+```sh
+python3 tools/validate_agentic_site.py .          # human-readable report
+python3 tools/validate_agentic_site.py path/to/site --json
+```
+
+It verifies: every agentic JSON document parses; manifest networks resolve
+and their `front_man`/delegation targets exist; the peer policy is read-only
+(no peer write actions, BYOK keys never shared, writes require local
+consent); write actions require consent and exist as network leaf tools;
+catalog ids/prices/stock/condition/image labelling; `links.json` and
+`discovery.json` targets exist; and `index.html` JSON-LD prices match
+`catalog.json`. Exit code is non-zero on any failure.
+
+Actual result against this shop (20 Dec 2026):
+
+```text
+$ python3 tools/validate_agentic_site.py .
+[PASS] agent-manifest.json is valid JSON
+[PASS] catalog.json is valid JSON
+[PASS] actions.json is valid JSON
+[PASS] links.json is valid JSON
+[PASS] discovery.json is valid JSON
+[PASS] jakarta_shop.network.json front_man is a declared tool — shop_assistant
+[PASS] peer policy: no peer write actions — []
+[PASS] peer policy: BYOK keys never shared
+[PASS] router default mode is zero-key deterministic demo — demo_deterministic
+[PASS] write action create_demo_order requires consent
+[PASS] catalog has items — 10 items
+[PASS] catalog image labelling summary — 3 real photos, 7 labelled illustrations
+[PASS] discovery peer policy: writes not exposed to peers — []
+[PASS] index.html JSON-LD prices match catalog.json — 10 products checked
+Result: 124 passed, 0 failed, 0 warnings
+```
+
 - Serve the folder and confirm each file returns HTTP 200.
 - The runtime is also loadable in Node (`require("./runtime/agentic-runtime.js")`)
   so its validation, demo routing, consent enforcement, redaction, and peer
