@@ -200,33 +200,6 @@
     },
     {
       "availability": "in_stock",
-      "brand": "Seiko",
-      "category": "watches",
-      "description": "Used Seiko watch from Japan's best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.",
-      "id": "watch-seiko",
-      "name": "Seiko Watch",
-      "price": 1800000,
-      "price_label": "Rp1.800.000",
-      "stock": 1,
-      "stock_label": "In stock at the store",
-      "tags": [
-        "watch",
-        "seiko"
-      ],
-      "image": "images/watch-seiko.svg",
-      "image_alt": "Illustration of Seiko Watch (not a photo of the actual item)",
-      "image_note": "Illustration only — not a photo of the actual item. Confirm exact model and condition with the seller.",
-      "currency": "IDR",
-      "condition": "used",
-      "sku": "watch-seiko",
-      "url": "https://cindyoswald17.github.io/jakarta-society-shop/#watch-seiko",
-      "image_type": "illustration",
-      "whatsapp_order_eligible": true,
-      "order_url": "https://wa.me/628139445956?text=Halo%20Jakarta%20Society%20Shop%2C%20saya%20mau%20order%20Seiko%20Watch%20%28bekas%29%20seharga%20Rp1.800.000%20x1.%20Masih%20tersedia%3F",
-      "order_channel": "whatsapp"
-    },
-    {
-      "availability": "in_stock",
       "brand": "Casio",
       "category": "watches",
       "description": "Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.",
@@ -291,8 +264,8 @@
     "name": "Jakarta Society Shop",
     "order_note": "Real orders are placed by the buyer with the seller on WhatsApp (wa.me/628139445956). Each item's order_url opens WhatsApp with the product name, Rupiah price, and condition prefilled. No payment is taken on this site; payment and delivery are arranged between buyer and seller on WhatsApp.",
     "stock_note": "All items are owned by the seller and available in store at Jakarta Society Shop. Stock is limited, so confirm before any real purchase.",
-    "image_note": "Nine products show real photos of the actual items. Only the Seiko Watch shows a clearly labelled illustration, not a photo of the actual item.",
-    "condition_note": "Condition is labelled per item: the seven used watches are Poljot Signal, Casio AW80 (scratches and a replaced strap), Swiss Army, Alexandre Christie, Emporio Armani, Seiko, and Metic Antik; Keyboard RGB, Guess, and Casio Marine Gear are brand new.",
+    "image_note": "All nine products show real photos of the actual items.",
+    "condition_note": "Condition is labelled per item: the six used watches are Poljot Signal, Casio AW80 (scratches and a replaced strap), Swiss Army, Alexandre Christie, Emporio Armani, and Metic Antik; Keyboard RGB, Guess, and Casio Marine Gear are brand new.",
     "url": "https://cindyoswald17.github.io/jakarta-society-shop/",
     "whatsapp": "https://wa.me/628139445956"
   }

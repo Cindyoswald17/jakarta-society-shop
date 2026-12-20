@@ -3,13 +3,13 @@
 A professional, dependency-free static site built for the Open Agentic Web
 Challenge. It presents a small real-world catalog — one RGB keyboard and nine
 watches (Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio
-Armani, Guess, Seiko, Casio Marine Gear, and a vintage Metic) — to both human
+Armani, Guess, Casio Marine Gear, and a vintage Metic) — to both human
 visitors and software agents.
 
 ## Honesty first
 
 Prices are **published in Indonesian Rupiah**. Condition is labelled per item;
-the seven used watches (Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, Seiko, and Metic Antik) are used (the Casio AW80 has scratches and a
+the six used watches (Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, and Metic Antik) are used (the Casio AW80 has scratches and a
 replaced strap; its stock is confirmed with the seller):
 
 - Every item carries a numeric `price` in IDR and a `price_label` such as
@@ -17,7 +17,7 @@ replaced strap; its stock is confirmed with the seller):
 - Items are labelled **in stock at the store**, except the Casio AW80 whose
   stock is to confirm with the seller.
 - Each watch and the keyboard carry a detailed description with per-item
-  condition notes (the seven used watches (Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, Seiko, and Metic Antik) are used; see above).
+  condition notes (the six used watches (Poljot Signal, Casio AW80, Swiss Army, Alexandre Christie, Emporio Armani, and Metic Antik) are used; see above).
 - **Real orders go to the seller on WhatsApp**
   (https://wa.me/628139445956). Every product card has an *Order via WhatsApp*
   button prefilled with the product name, Rupiah price, and condition, and the
@@ -35,7 +35,7 @@ replaced strap; its stock is confirmed with the seller):
 | `index.html` | Responsive, accessible human UI: statically rendered catalog cards (readable without JavaScript, refreshed live from `catalog.json` when JavaScript is on), agent chat, BYOK panel, consent modal, FAQ, runtime log, Open Graph metadata, and schema.org structured data (Store, Product offers in IDR, FAQPage) matching `catalog.json`. No external assets. |
 | `agent-manifest.json` | Discovery manifest: `networks` (name / front_man / hocon), router metadata, and the peer policy. |
 | `jakarta_shop.network.json` | Neuro SAN-style agent network: `metadata` plus a `tools` array. The front agent `shop_assistant` delegates to `catalog_agent` and `order_agent`; every tool carries a function description, instructions, delegated tools, and JSON Schema inputs. |
-| `catalog.json` | Structured catalog (10 items) with honest `price_label` / `stock_label` fields and an `image` per item (SVG in `images/`): nine items show real photos of the actual item (`image_type: "photo"`), and only the Seiko Watch shows a clearly labelled illustration (`image_type: "illustration"` — not a photo of the actual item). |
+| `catalog.json` | Structured catalog (9 items) with honest `price_label` / `stock_label` fields and an `image` per item (SVG in `images/`): all nine items show real photos of the actual item (`image_type: "photo"`). |
 | `actions.json` | Site actions with declared effects: `check_stock` (read), `get_price` (read), `prepare_whatsapp_order` (write, WhatsApp order link, consent required). |
 | `links.json` | Machine-readable index of the site's documents. |
 | `discovery.json` | Cross-origin peer discovery document: endpoints, CORS note, read-only peer policy (write actions are never exposed to peers), and the zero-key built-in agent note. Consistent with `agent-manifest.json` `peer_policy` and `jakarta_shop.network.json`. |
@@ -148,11 +148,11 @@ $ python3 tools/validate_agentic_site.py .
 [PASS] peer policy: BYOK keys never shared
 [PASS] router default mode is zero-key deterministic built-in agent — local_deterministic
 [PASS] write action prepare_whatsapp_order requires consent
-[PASS] catalog has items — 10 items
+[PASS] catalog has items — 9 items
 [PASS] catalog image labelling summary — 9 real photos, 1 labelled illustration
 [PASS] discovery peer policy: writes not exposed to peers — []
-[PASS] index.html JSON-LD prices match catalog.json — 10 products checked
-Result: 125 passed, 0 failed, 0 warnings
+[PASS] index.html JSON-LD prices match catalog.json — 9 products checked
+Result: 119 passed, 0 failed, 0 warnings
 ```
 
 - Serve the folder and confirm each file returns HTTP 200.

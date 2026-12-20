@@ -8,7 +8,7 @@
         "additionalProperties": false,
         "properties": {
           "item_id": {
-            "description": "Catalog item id, for example watch-seiko.",
+            "description": "Catalog item id, for example watch-guess.",
             "type": "string"
           }
         },

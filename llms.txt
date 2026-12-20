@@ -1,6 +1,6 @@
 # Jakarta Society Shop
 
-> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (seven used watches; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Real orders are placed with the seller on WhatsApp (https://wa.me/628139445956); no payment is taken on this site, and payment and delivery are arranged between buyer and seller on WhatsApp. Nine products show real photos of the actual items; only the Seiko Watch shows a clearly labelled illustration.
+> Static agentic shopfront for the Open Agentic Web Challenge. RGB keyboard and watch collection (six used watches; condition labelled per item), published prices in Indonesian Rupiah, in stock at the store. Real orders are placed with the seller on WhatsApp (https://wa.me/628139445956); no payment is taken on this site, and payment and delivery are arranged between buyer and seller on WhatsApp. All nine products show real photos of the actual items.
 
 ## Agent discovery
 
@@ -13,7 +13,7 @@
 - Verify in 2 minutes (judge checklist with live zero-key checks): https://cindyoswald17.github.io/jakarta-society-shop/verify.html
 - Zero-key built-in agent: the shop agent runs deterministically with no API key; BYOK is optional and the key stays in the visitor's browser localStorage.
 
-## Catalog (condition labelled per item; seven used watches)
+## Catalog (condition labelled per item; six used watches)
 
 - RGB Keyboard (keyboard-rgb): Rp85.000 — Brand new RGB-backlit keyboard for everyday typing and gaming setups, with colorful backlighting that makes the keys easy to see in low light. Exact model, switch type, and layout are confirmed with the seller. In stock at Jakarta Society Shop.
 - Poljot Signal (watch-poljot-signal): Rp2.500.000 — Used Poljot Signal mechanical alarm watch in classic Soviet-era style, known for its hand-wound movement and separate alarm function on typical Signal models. A collectible vintage-style piece; exact reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
@@ -22,7 +22,6 @@
 - Alexandre Christie Watch (watch-alexandre-christie): Rp1.200.000 — Used Alexandre Christie men's fashion watch, a popular Indonesian-market brand known for bold chronograph and dress-sport designs. Exact model reference and box contents are confirmed with the seller. In stock at Jakarta Society Shop.
 - Emporio Armani Watch (watch-emporio-armani): Rp2.500.000 — Used Emporio Armani fashion watch with a clean, dressy designer look for formal and smart-casual wear. Exact model reference and accessories are confirmed with the seller. In stock at Jakarta Society Shop.
 - Guess Watch (watch-guess): Rp1.500.000 — Brand new Guess fashion watch with a bold, modern designer style that works as an everyday statement piece. Exact model and case size are confirmed with the seller. In stock at Jakarta Society Shop.
-- Seiko Watch (watch-seiko): Rp1.800.000 — Used Seiko watch from Japan's best-known watchmaker, appreciated for reliable movements and classic designs across dress, sport, and vintage lines. Exact reference and movement type are confirmed with the seller. In stock at Jakarta Society Shop.
 - Casio Marine Gear (watch-casio-marine-gear): Rp1.500.000 — Brand new Casio Marine Gear analog-digital outdoor watch; typical Marine Gear models feature tide graph, moon phase, illuminator light, and 100M water resistance. Exact variant is confirmed with the seller. In stock at Jakarta Society Shop.
 - Metic Antik (Vintage Metic) (watch-metic-antik): Rp750.000 — Used vintage-style Metic automatic watch with old-school mechanical character for collectors who like classic pieces. Exact model details are confirmed with the seller. In stock at Jakarta Society Shop.
 

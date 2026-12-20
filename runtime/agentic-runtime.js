@@ -446,7 +446,7 @@
       if (!item) {
         return this._reply(["shop_assistant", "order_agent"],
           "I can prepare a real WhatsApp order to the seller, but I need to know which item. " +
-          "Available items: " + names + ". Try: \"Order Seiko\". " +
+          "Available items: " + names + ". Try: \"Order Guess\". " +
           "No payment is taken on this site; payment and delivery are arranged on WhatsApp.");
       }
       return this._reply(["shop_assistant", "order_agent"],
@@ -496,7 +496,7 @@
     return this._reply(["shop_assistant"],
       "I am running in built-in mode (deterministic, no model key), so I handle catalog, price, stock, " +
       "and WhatsApp-order questions. Available items: " + names + ". " +
-      "Try: \"What watches do you have?\", \"Price of Casio AW80?\", or \"Order Seiko\".");
+      "Try: \"What watches do you have?\", \"Price of Casio AW80?\", or \"Order Guess\".");
   };
 
   AgenticRuntime.prototype._reply = function (agentPath, text, proposedAction) {
@@ -579,7 +579,7 @@
     }).join("\n");
     var system = "You are shop_assistant for Jakarta Society Shop. Catalog:\n" + catalogSummary +
       "\nPrices are published in Rupiah in the catalog above: quote them exactly, never invent a different number. " +
-      "Condition is labelled per item in the catalog (the seven illustration watches are used; Casio AW80 has scratches and a replaced strap). " +
+      "Condition is labelled per item in the catalog (the six used watches are used; Casio AW80 has scratches and a replaced strap). " +
       "Real orders go to the seller on WhatsApp at https://wa.me/628139445956; no payment is taken on this site. Be concise and honest about unknowns.";
     this.log("byok.request", { endpoint: config.endpoint, model: config.model, apiKey: "[redacted]" });
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
